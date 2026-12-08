@@ -1,0 +1,51 @@
+# Architecture
+
+```mermaid
+flowchart LR
+  OM[Open-Meteo<br/>Marine + Forecast APIs] --> B[report/build_report.py]
+  S[sites.json<br/>site profiles] --> B
+  B --> SC[report/scoring.py<br/>pure rules]
+  SC --> B
+  B -->|append weekend| R[site/data/reports.json]
+  OSM[OpenStreetMap coastline<br/>one-off extract] --> M[tools/build_map.py] --> MJ[site/data/map.json]
+  R --> P[site/index.html]
+  MJ --> P
+  P -->|published files| A[claude.ai artifact]
+```
+
+## Components
+
+| Path | Role |
+|---|---|
+| `sites.json` | Site profiles: location, depth, level, direction the shore faces, swell exposure (direction, width, factor), runoff sensitivity and catchment point, and the open-water point used for swell and tide. |
+| `report/scoring.py` | Pure scoring rules, with no I/O. Everything tunable lives here. |
+| `report/build_report.py` | Fetches forecasts, scores each site for Saturday and Sunday, writes the summary, and appends to `reports.json`. Logs each fetch, each site's score and the outcome. |
+| `tools/build_map.py` | Turns an OSM coastline extract into simplified land polygons, clipped to the map's bounding box. |
+| `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Makes no calls to other hosts. |
+| `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour and map assembly. |
+
+## Forecast inputs
+
+- **Swell** comes from one open-water model point per area (Cook Strait for the south coast and harbour, offshore Tītahi Bay for Porirua), not the nearest grid cell. The marine model can't resolve the harbour or small bays, so each site's exposure scales open-water swell down to the site.
+- **Wind and gusts** come from the weather model at the site.
+- **Rain** comes from the weather model at the site's catchment point (for example the Hutt River catchment for harbour sites), summed over the 72 hours before 7am.
+- **Tide** turns are local maxima and minima of the marine model's hourly sea level at the open-water point, so they are accurate to about an hour.
+
+## Scoring (rules-v1)
+
+Each hour from 7am to 6pm scores 100 minus penalties:
+
+| Penalty | Driven by | Max |
+|---|---|---|
+| Surge | Swell reaching the site × period ÷ 10, ×1.4 at shallow sites | 70 |
+| Onshore wind | Wind component blowing onto the shore | 40 |
+| Strong wind | Wind speed from any direction above 18 kn | 40 |
+| Gusts | Gusts above 30 kn | 40 |
+| Swell history | Peak surge in the 72 hours before the day, because visibility lags swell | 25 |
+| Rain runoff | 72-hour catchment rain × site sensitivity | 30 |
+
+The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. Where the swell-history and runoff penalties together make visibility likely poor, the score is capped at 70 (Fair). The thresholds are uncalibrated first estimates.
+
+## Data file
+
+`site/data/reports.json` holds the schema version, sources, site profiles and an array of reports in weekend order. Each report holds the issue time, the weekend dates, the rules version, a structured summary, and per site per day: score, rating, best window, visibility outlook, reasons, the metrics at the middle of the best window, daily conditions, penalty breakdown, tide turns and hourly scores. Reports are keyed by Saturday's date, and a rerun replaces that key.

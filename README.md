@@ -1,0 +1,61 @@
+# The Wellington Weekend Warrior Dive Site Conditions Report
+
+A weekly forecast of weekend diving conditions at seven Wellington dive sites, published as a claude.ai artifact. Each Wednesday's run appends a report for the coming Saturday and Sunday. Past weekends stay in the data.
+
+The page shows, from top to bottom:
+
+1. **Summary**: the better day, wind, gusts and Cook Strait swell for each day, how many sites rate Good, and the best bet.
+2. **Map**: the region's coastline with each site coloured by rating, plus a south-coast inset. A Saturday/Sunday toggle switches the map and table.
+3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, approximate tide turns, water temperature, and the reasons behind the rating.
+
+All the numbers come from `site/data/reports.json`, which the page loads and links to.
+
+## Sites
+
+| Site | Area |
+|---|---|
+| Island Bay snorkel trail | South coast |
+| Mermaid's Kitchen | South coast |
+| Ōwhiro Bay | South coast |
+| Princess Bay | South coast |
+| Kau Bay | Harbour |
+| Scorching Bay | Harbour |
+| Whitireia Park (Onehunga Bay) | Porirua |
+
+Each site's exposure (which swell and wind directions reach it, how much runoff affects it) is in `sites.json`. These are initial estimates: verify them with local divers and tune them against logged dives.
+
+## Running it
+
+Requires Python 3.11 or later. Standard library only.
+
+```sh
+# Build the report for the weekend after today (NZ time) and append it
+python3 report/build_report.py
+
+# Preview without writing
+python3 report/build_report.py --dry-run
+
+# Issue as if on a given date (the report covers the following Saturday and Sunday)
+python3 report/build_report.py --date 2026-12-09
+
+# Tests
+python3 -m unittest discover -s tests
+
+# Rebuild the map from an OpenStreetMap coastline extract (rarely needed)
+python3 tools/build_map.py coastline-overpass.json site/data/map.json
+```
+
+Re-running for a weekend that already has a report replaces that weekend's report, so a failed or repeated weekly run is safe.
+
+To view the page locally: `cd site && python3 -m http.server`, then open <http://localhost:8000>.
+
+## Publishing
+
+The artifact is published from `site/`: `index.html`, `data/reports.json` and `data/map.json`. After each weekly run, republish `data/reports.json`.
+
+## Data and licences
+
+- Forecasts: [Open-Meteo](https://open-meteo.com/) Marine and Forecast APIs, CC BY 4.0.
+- Coastline: © OpenStreetMap contributors, ODbL.
+
+The ratings are a guide, not a go/no-go. Check conditions at the site and dive within your training.

@@ -1,0 +1,201 @@
+{
+  "note": "Exposure values are initial estimates from general knowledge, not local calibration. Verify with local divers and tune against logged dives. Swell comes from an open-water model point (marine_point); the site's swell exposure scales it to the site.",
+  "sites": [
+    {
+      "id": "snorkel-trail",
+      "name": "Island Bay snorkel trail",
+      "area": "South coast",
+      "lat": -41.3458,
+      "lon": 174.7765,
+      "depth": "1–5 m",
+      "level": "Beginner",
+      "notes": "Shallow trail in the lee of Taputeranga Island, Taputeranga Marine Reserve.",
+      "faces_deg": 180,
+      "swell": {
+        "from_deg": 180,
+        "half_width_deg": 70,
+        "exposure": 0.5
+      },
+      "shallow": true,
+      "runoff": {
+        "sensitivity": 0.3,
+        "lat": -41.33,
+        "lon": 174.77,
+        "label": "Island Bay catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "mermaids-kitchen",
+      "name": "Mermaid's Kitchen",
+      "area": "South coast",
+      "lat": -41.349,
+      "lon": 174.763,
+      "depth": "to 18 m",
+      "level": "Advanced",
+      "notes": "Overhangs and swim-throughs opposite Dive Wellington, Taputeranga Marine Reserve. More exposed to swell than nearby sites.",
+      "faces_deg": 190,
+      "swell": {
+        "from_deg": 195,
+        "half_width_deg": 80,
+        "exposure": 1.0
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 0.3,
+        "lat": -41.335,
+        "lon": 174.76,
+        "label": "Ōwhiro Stream catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "owhiro-bay",
+      "name": "Ōwhiro Bay",
+      "area": "South coast",
+      "lat": -41.3465,
+      "lon": 174.757,
+      "depth": "to 12 m",
+      "level": "Intermediate",
+      "notes": "Open bay at the western end of the marine reserve, with a stream mouth.",
+      "faces_deg": 195,
+      "swell": {
+        "from_deg": 200,
+        "half_width_deg": 85,
+        "exposure": 1.0
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 0.7,
+        "lat": -41.335,
+        "lon": 174.76,
+        "label": "Ōwhiro Stream catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "princess-bay",
+      "name": "Princess Bay",
+      "area": "South coast",
+      "lat": -41.345,
+      "lon": 174.7879,
+      "depth": "to 10 m",
+      "level": "Beginner",
+      "notes": "Small bay between headlands; more sheltered than Island Bay.",
+      "faces_deg": 170,
+      "swell": {
+        "from_deg": 170,
+        "half_width_deg": 60,
+        "exposure": 0.7
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 0.2,
+        "lat": -41.335,
+        "lon": 174.785,
+        "label": "Houghton Bay catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "kau-bay",
+      "name": "Kau Bay",
+      "area": "Harbour",
+      "lat": -41.2869,
+      "lon": 174.8311,
+      "depth": "to 10 m",
+      "level": "Beginner",
+      "notes": "Harbour shore dive on the Miramar Peninsula; a common training site.",
+      "faces_deg": 60,
+      "swell": {
+        "from_deg": 180,
+        "half_width_deg": 40,
+        "exposure": 0.15
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 1.0,
+        "lat": -41.05,
+        "lon": 175.1,
+        "label": "Hutt River catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "scorching-bay",
+      "name": "Scorching Bay",
+      "area": "Harbour",
+      "lat": -41.2982,
+      "lon": 174.8346,
+      "depth": "to 8 m",
+      "level": "Beginner",
+      "notes": "Harbour beach nearer the entrance than Kau Bay, so more southerly swell reaches it.",
+      "faces_deg": 90,
+      "swell": {
+        "from_deg": 180,
+        "half_width_deg": 50,
+        "exposure": 0.3
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 0.9,
+        "lat": -41.05,
+        "lon": 175.1,
+        "label": "Hutt River catchment"
+      },
+      "marine_point": {
+        "lat": -41.375,
+        "lon": 174.79,
+        "label": "Cook Strait, off the south coast"
+      }
+    },
+    {
+      "id": "whitireia-park",
+      "name": "Whitireia Park (Onehunga Bay)",
+      "area": "Porirua",
+      "lat": -41.0922,
+      "lon": 174.8548,
+      "depth": "3–10 m",
+      "level": "Beginner",
+      "notes": "Sheltered bay at the Porirua Harbour entrance. Gate key needed to drive in; the park can close in bad weather.",
+      "faces_deg": 330,
+      "swell": {
+        "from_deg": 290,
+        "half_width_deg": 60,
+        "exposure": 0.6
+      },
+      "shallow": false,
+      "runoff": {
+        "sensitivity": 0.6,
+        "lat": -41.14,
+        "lon": 174.87,
+        "label": "Porirua Harbour catchment"
+      },
+      "marine_point": {
+        "lat": -41.125,
+        "lon": 174.79,
+        "label": "Offshore Tītahi Bay"
+      }
+    }
+  ]
+}

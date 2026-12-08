@@ -1,0 +1,1715 @@
+{
+ "schema_version": 1,
+ "title": "The Wellington Weekend Warrior Dive Site Conditions Report",
+ "sources": [
+  {
+   "name": "Open-Meteo Marine API",
+   "url": "https://open-meteo.com/en/docs/marine-weather-api",
+   "use": "Swell height, period and direction; sea level (tide); sea temperature",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Open-Meteo Forecast API",
+   "url": "https://open-meteo.com/en/docs",
+   "use": "Wind, gusts and rainfall",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "sites": [
+  {
+   "id": "snorkel-trail",
+   "name": "Island Bay snorkel trail",
+   "area": "South coast",
+   "lat": -41.3458,
+   "lon": 174.7765,
+   "depth": "1–5 m",
+   "level": "Beginner",
+   "notes": "Shallow trail in the lee of Taputeranga Island, Taputeranga Marine Reserve.",
+   "faces_deg": 180,
+   "swell": {
+    "from_deg": 180,
+    "half_width_deg": 70,
+    "exposure": 0.5
+   },
+   "shallow": true,
+   "runoff": {
+    "sensitivity": 0.3,
+    "lat": -41.33,
+    "lon": 174.77,
+    "label": "Island Bay catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "mermaids-kitchen",
+   "name": "Mermaid's Kitchen",
+   "area": "South coast",
+   "lat": -41.349,
+   "lon": 174.763,
+   "depth": "to 18 m",
+   "level": "Advanced",
+   "notes": "Overhangs and swim-throughs opposite Dive Wellington, Taputeranga Marine Reserve. More exposed to swell than nearby sites.",
+   "faces_deg": 190,
+   "swell": {
+    "from_deg": 195,
+    "half_width_deg": 80,
+    "exposure": 1.0
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 0.3,
+    "lat": -41.335,
+    "lon": 174.76,
+    "label": "Ōwhiro Stream catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "owhiro-bay",
+   "name": "Ōwhiro Bay",
+   "area": "South coast",
+   "lat": -41.3465,
+   "lon": 174.757,
+   "depth": "to 12 m",
+   "level": "Intermediate",
+   "notes": "Open bay at the western end of the marine reserve, with a stream mouth.",
+   "faces_deg": 195,
+   "swell": {
+    "from_deg": 200,
+    "half_width_deg": 85,
+    "exposure": 1.0
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 0.7,
+    "lat": -41.335,
+    "lon": 174.76,
+    "label": "Ōwhiro Stream catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "princess-bay",
+   "name": "Princess Bay",
+   "area": "South coast",
+   "lat": -41.345,
+   "lon": 174.7879,
+   "depth": "to 10 m",
+   "level": "Beginner",
+   "notes": "Small bay between headlands; more sheltered than Island Bay.",
+   "faces_deg": 170,
+   "swell": {
+    "from_deg": 170,
+    "half_width_deg": 60,
+    "exposure": 0.7
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 0.2,
+    "lat": -41.335,
+    "lon": 174.785,
+    "label": "Houghton Bay catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "kau-bay",
+   "name": "Kau Bay",
+   "area": "Harbour",
+   "lat": -41.2869,
+   "lon": 174.8311,
+   "depth": "to 10 m",
+   "level": "Beginner",
+   "notes": "Harbour shore dive on the Miramar Peninsula; a common training site.",
+   "faces_deg": 60,
+   "swell": {
+    "from_deg": 180,
+    "half_width_deg": 40,
+    "exposure": 0.15
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 1.0,
+    "lat": -41.05,
+    "lon": 175.1,
+    "label": "Hutt River catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "scorching-bay",
+   "name": "Scorching Bay",
+   "area": "Harbour",
+   "lat": -41.2982,
+   "lon": 174.8346,
+   "depth": "to 8 m",
+   "level": "Beginner",
+   "notes": "Harbour beach nearer the entrance than Kau Bay, so more southerly swell reaches it.",
+   "faces_deg": 90,
+   "swell": {
+    "from_deg": 180,
+    "half_width_deg": 50,
+    "exposure": 0.3
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 0.9,
+    "lat": -41.05,
+    "lon": 175.1,
+    "label": "Hutt River catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   }
+  },
+  {
+   "id": "whitireia-park",
+   "name": "Whitireia Park (Onehunga Bay)",
+   "area": "Porirua",
+   "lat": -41.0922,
+   "lon": 174.8548,
+   "depth": "3–10 m",
+   "level": "Beginner",
+   "notes": "Sheltered bay at the Porirua Harbour entrance. Gate key needed to drive in; the park can close in bad weather.",
+   "faces_deg": 330,
+   "swell": {
+    "from_deg": 290,
+    "half_width_deg": 60,
+    "exposure": 0.6
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 0.6,
+    "lat": -41.14,
+    "lon": 174.87,
+    "label": "Porirua Harbour catchment"
+   },
+   "marine_point": {
+    "lat": -41.125,
+    "lon": 174.79,
+    "label": "Offshore Tītahi Bay"
+   }
+  }
+ ],
+ "sites_note": "Exposure values are initial estimates from general knowledge, not local calibration. Verify with local divers and tune against logged dives. Swell comes from an open-water model point (marine_point); the site's swell exposure scales it to the site.",
+ "reports": [
+  {
+   "id": "2026-12-12",
+   "issued_at": "2026-12-08T22:15:15+13:00",
+   "weekend": [
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "rules_version": "rules-v1",
+   "summary": {
+    "headline": "Both days look similar",
+    "text": "Saturday: NW wind around 20 kn, gusts to 55 kn; S swell up to 0.7 m in Cook Strait. 0 of 7 sites rated Good; best bet Whitireia Park (Onehunga Bay) (Fair, 15:00–18:00). Sunday: N wind around 13 kn, gusts to 40 kn; S swell up to 1.6 m in Cook Strait. 1 of 7 sites rated Good; best bet Whitireia Park (Onehunga Bay) (Good, 07:00–10:00).",
+    "days": [
+     {
+      "date": "2026-12-12",
+      "day": "Saturday",
+      "mean_score": 61,
+      "good_sites": 0,
+      "best_site": "whitireia-park",
+      "best_site_name": "Whitireia Park (Onehunga Bay)",
+      "best_rating": "Fair",
+      "best_window": {
+       "start": "15:00",
+       "end": "18:00"
+      },
+      "conditions": {
+       "wind_from": "NW",
+       "mean_wind_kn": 20,
+       "max_gust_kn": 55,
+       "south_swell_m": 0.72,
+       "south_swell_from": "S"
+      }
+     },
+     {
+      "date": "2026-12-13",
+      "day": "Sunday",
+      "mean_score": 67,
+      "good_sites": 1,
+      "best_site": "whitireia-park",
+      "best_site_name": "Whitireia Park (Onehunga Bay)",
+      "best_rating": "Good",
+      "best_window": {
+       "start": "07:00",
+       "end": "10:00"
+      },
+      "conditions": {
+       "wind_from": "N",
+       "mean_wind_kn": 13,
+       "max_gust_kn": 40,
+       "south_swell_m": 1.58,
+       "south_swell_from": "S"
+      }
+     }
+    ]
+   },
+   "sites": [
+    {
+     "id": "snorkel-trail",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 62,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "Gusts to 49 kn",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.03,
+        "wind_kn": 13.7,
+        "gust_kn": 49.4,
+        "wind_from_deg": 300,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.0,
+        "max_surge_72h": 0.8,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 55.2,
+        "mean_wind_kn": 20.4,
+        "wind_from_deg": 313,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 10.0,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 27.7
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 41
+        },
+        {
+         "time": "08:00",
+         "score": 42
+        },
+        {
+         "time": "09:00",
+         "score": 43
+        },
+        {
+         "time": "10:00",
+         "score": 45
+        },
+        {
+         "time": "11:00",
+         "score": 45
+        },
+        {
+         "time": "12:00",
+         "score": 45
+        },
+        {
+         "time": "13:00",
+         "score": 48
+        },
+        {
+         "time": "14:00",
+         "score": 53
+        },
+        {
+         "time": "15:00",
+         "score": 59
+        },
+        {
+         "time": "16:00",
+         "score": 61
+        },
+        {
+         "time": "17:00",
+         "score": 67
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 68,
+       "rating": "Fair",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "S swell 1.5 m at 7 s reaches the site as about 0.7 m",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 0.73,
+        "wind_kn": 6.3,
+        "gust_kn": 13.8,
+        "wind_from_deg": 13,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.3,
+        "max_surge_72h": 0.82,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 40.0,
+        "mean_wind_kn": 13.6,
+        "wind_from_deg": 351,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 10.6,
+        "rain_runoff": 0,
+        "window_swell": 21.0,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 71
+        },
+        {
+         "time": "08:00",
+         "score": 68
+        },
+        {
+         "time": "09:00",
+         "score": 66
+        },
+        {
+         "time": "10:00",
+         "score": 64
+        },
+        {
+         "time": "11:00",
+         "score": 60
+        },
+        {
+         "time": "12:00",
+         "score": 55
+        },
+        {
+         "time": "13:00",
+         "score": 52
+        },
+        {
+         "time": "14:00",
+         "score": 52
+        },
+        {
+         "time": "15:00",
+         "score": 53
+        },
+        {
+         "time": "16:00",
+         "score": 56
+        },
+        {
+         "time": "17:00",
+         "score": 57
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mermaids-kitchen",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 53,
+       "rating": "Poor",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "Gusts to 49 kn",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.05,
+        "wind_kn": 13.7,
+        "gust_kn": 49.4,
+        "wind_from_deg": 300,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.0,
+        "max_surge_72h": 1.16,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 55.2,
+        "mean_wind_kn": 20.4,
+        "wind_from_deg": 313,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 19.1,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 27.7
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 25
+        },
+        {
+         "time": "08:00",
+         "score": 26
+        },
+        {
+         "time": "09:00",
+         "score": 27
+        },
+        {
+         "time": "10:00",
+         "score": 29
+        },
+        {
+         "time": "11:00",
+         "score": 30
+        },
+        {
+         "time": "12:00",
+         "score": 30
+        },
+        {
+         "time": "13:00",
+         "score": 33
+        },
+        {
+         "time": "14:00",
+         "score": 44
+        },
+        {
+         "time": "15:00",
+         "score": 50
+        },
+        {
+         "time": "16:00",
+         "score": 52
+        },
+        {
+         "time": "17:00",
+         "score": 58
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 43,
+       "rating": "Poor",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "S swell 1.5 m at 7 s reaches the site as about 1.5 m",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 1.47,
+        "wind_kn": 6.3,
+        "gust_kn": 13.8,
+        "wind_from_deg": 13,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.3,
+        "max_surge_72h": 1.2,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 40.0,
+        "mean_wind_kn": 13.6,
+        "wind_from_deg": 351,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 20.0,
+        "rain_runoff": 0,
+        "window_swell": 36.9,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 47
+        },
+        {
+         "time": "08:00",
+         "score": 43
+        },
+        {
+         "time": "09:00",
+         "score": 40
+        },
+        {
+         "time": "10:00",
+         "score": 37
+        },
+        {
+         "time": "11:00",
+         "score": 33
+        },
+        {
+         "time": "12:00",
+         "score": 28
+        },
+        {
+         "time": "13:00",
+         "score": 25
+        },
+        {
+         "time": "14:00",
+         "score": 26
+        },
+        {
+         "time": "15:00",
+         "score": 27
+        },
+        {
+         "time": "16:00",
+         "score": 30
+        },
+        {
+         "time": "17:00",
+         "score": 32
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "owhiro-bay",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 54,
+       "rating": "Poor",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "Gusts to 49 kn",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.05,
+        "wind_kn": 13.7,
+        "gust_kn": 49.4,
+        "wind_from_deg": 300,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.0,
+        "max_surge_72h": 1.15,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 55.2,
+        "mean_wind_kn": 20.4,
+        "wind_from_deg": 313,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 18.8,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 27.7
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 26
+        },
+        {
+         "time": "08:00",
+         "score": 27
+        },
+        {
+         "time": "09:00",
+         "score": 28
+        },
+        {
+         "time": "10:00",
+         "score": 29
+        },
+        {
+         "time": "11:00",
+         "score": 31
+        },
+        {
+         "time": "12:00",
+         "score": 30
+        },
+        {
+         "time": "13:00",
+         "score": 34
+        },
+        {
+         "time": "14:00",
+         "score": 45
+        },
+        {
+         "time": "15:00",
+         "score": 50
+        },
+        {
+         "time": "16:00",
+         "score": 52
+        },
+        {
+         "time": "17:00",
+         "score": 59
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 44,
+       "rating": "Poor",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "S swell 1.5 m at 7 s reaches the site as about 1.4 m",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 1.44,
+        "wind_kn": 6.3,
+        "gust_kn": 13.8,
+        "wind_from_deg": 13,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.3,
+        "max_surge_72h": 1.18,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 40.0,
+        "mean_wind_kn": 13.6,
+        "wind_from_deg": 351,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 19.6,
+        "rain_runoff": 0,
+        "window_swell": 36.1,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 48
+        },
+        {
+         "time": "08:00",
+         "score": 44
+        },
+        {
+         "time": "09:00",
+         "score": 41
+        },
+        {
+         "time": "10:00",
+         "score": 38
+        },
+        {
+         "time": "11:00",
+         "score": 34
+        },
+        {
+         "time": "12:00",
+         "score": 29
+        },
+        {
+         "time": "13:00",
+         "score": 26
+        },
+        {
+         "time": "14:00",
+         "score": 27
+        },
+        {
+         "time": "15:00",
+         "score": 28
+        },
+        {
+         "time": "16:00",
+         "score": 31
+        },
+        {
+         "time": "17:00",
+         "score": 33
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "princess-bay",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 65,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Likely clear",
+       "drivers": [
+        "Gusts to 49 kn",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.04,
+        "wind_kn": 13.7,
+        "gust_kn": 49.4,
+        "wind_from_deg": 300,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.0,
+        "max_surge_72h": 0.71,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 55.2,
+        "mean_wind_kn": 20.4,
+        "wind_from_deg": 313,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 7.7,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 27.7
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 44
+        },
+        {
+         "time": "08:00",
+         "score": 45
+        },
+        {
+         "time": "09:00",
+         "score": 46
+        },
+        {
+         "time": "10:00",
+         "score": 47
+        },
+        {
+         "time": "11:00",
+         "score": 47
+        },
+        {
+         "time": "12:00",
+         "score": 48
+        },
+        {
+         "time": "13:00",
+         "score": 50
+        },
+        {
+         "time": "14:00",
+         "score": 56
+        },
+        {
+         "time": "15:00",
+         "score": 61
+        },
+        {
+         "time": "16:00",
+         "score": 63
+        },
+        {
+         "time": "17:00",
+         "score": 70
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 74,
+       "rating": "Fair",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Possibly reduced",
+       "drivers": [
+        "S swell 1.5 m at 7 s reaches the site as about 0.9 m",
+        "Swell in the past three days may have stirred up sediment"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 0.92,
+        "wind_kn": 6.3,
+        "gust_kn": 13.8,
+        "wind_from_deg": 13,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 4.3,
+        "max_surge_72h": 0.73,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 40.0,
+        "mean_wind_kn": 13.6,
+        "wind_from_deg": 351,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 8.3,
+        "rain_runoff": 0,
+        "window_swell": 17.5,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 76
+        },
+        {
+         "time": "08:00",
+         "score": 74
+        },
+        {
+         "time": "09:00",
+         "score": 73
+        },
+        {
+         "time": "10:00",
+         "score": 71
+        },
+        {
+         "time": "11:00",
+         "score": 67
+        },
+        {
+         "time": "12:00",
+         "score": 61
+        },
+        {
+         "time": "13:00",
+         "score": 58
+        },
+        {
+         "time": "14:00",
+         "score": 58
+        },
+        {
+         "time": "15:00",
+         "score": 60
+        },
+        {
+         "time": "16:00",
+         "score": 62
+        },
+        {
+         "time": "17:00",
+         "score": 63
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kau-bay",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 60,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "28 mm of rain in the Hutt River catchment over three days",
+        "Gusts to 42 kn"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.01,
+        "wind_kn": 13.1,
+        "gust_kn": 42.0,
+        "wind_from_deg": 305,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 28.5,
+        "max_surge_72h": 0.16,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 50.0,
+        "mean_wind_kn": 17.8,
+        "wind_from_deg": 314,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 23.5,
+        "window_swell": 0.0,
+        "window_wind": 16.8
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 47
+        },
+        {
+         "time": "08:00",
+         "score": 46
+        },
+        {
+         "time": "09:00",
+         "score": 44
+        },
+        {
+         "time": "10:00",
+         "score": 45
+        },
+        {
+         "time": "11:00",
+         "score": 48
+        },
+        {
+         "time": "12:00",
+         "score": 51
+        },
+        {
+         "time": "13:00",
+         "score": 56
+        },
+        {
+         "time": "14:00",
+         "score": 58
+        },
+        {
+         "time": "15:00",
+         "score": 57
+        },
+        {
+         "time": "16:00",
+         "score": 58
+        },
+        {
+         "time": "17:00",
+         "score": 63
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 70,
+       "rating": "Fair",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "32 mm of rain in the Hutt River catchment over three days"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 0.21,
+        "wind_kn": 6.1,
+        "gust_kn": 14.4,
+        "wind_from_deg": 25,
+        "onshore_kn": 5.0,
+        "rain_72h_mm": 31.8,
+        "max_surge_72h": 0.17,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 33.0,
+        "mean_wind_kn": 11.7,
+        "wind_from_deg": 353,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 26.8,
+        "window_swell": 0.0,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 73
+        },
+        {
+         "time": "08:00",
+         "score": 73
+        },
+        {
+         "time": "09:00",
+         "score": 73
+        },
+        {
+         "time": "10:00",
+         "score": 73
+        },
+        {
+         "time": "11:00",
+         "score": 73
+        },
+        {
+         "time": "12:00",
+         "score": 71
+        },
+        {
+         "time": "13:00",
+         "score": 69
+        },
+        {
+         "time": "14:00",
+         "score": 69
+        },
+        {
+         "time": "15:00",
+         "score": 69
+        },
+        {
+         "time": "16:00",
+         "score": 70
+        },
+        {
+         "time": "17:00",
+         "score": 69
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scorching-bay",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 63,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "28 mm of rain in the Hutt River catchment over three days",
+        "Gusts to 42 kn"
+       ],
+       "metrics": {
+        "swell_m": 0.52,
+        "swell_period_s": 8.55,
+        "swell_from_deg": 353,
+        "swell_at_site_m": 0.02,
+        "wind_kn": 13.1,
+        "gust_kn": 42.0,
+        "wind_from_deg": 305,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 28.5,
+        "max_surge_72h": 0.33,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 50.0,
+        "mean_wind_kn": 17.8,
+        "wind_from_deg": 314,
+        "max_swell_m": 0.72,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 20.7,
+        "window_swell": 0.0,
+        "window_wind": 16.8
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.78
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.01
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.6
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 50
+        },
+        {
+         "time": "08:00",
+         "score": 49
+        },
+        {
+         "time": "09:00",
+         "score": 47
+        },
+        {
+         "time": "10:00",
+         "score": 48
+        },
+        {
+         "time": "11:00",
+         "score": 50
+        },
+        {
+         "time": "12:00",
+         "score": 54
+        },
+        {
+         "time": "13:00",
+         "score": 59
+        },
+        {
+         "time": "14:00",
+         "score": 61
+        },
+        {
+         "time": "15:00",
+         "score": 60
+        },
+        {
+         "time": "16:00",
+         "score": 61
+        },
+        {
+         "time": "17:00",
+         "score": 66
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 70,
+       "rating": "Fair",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "32 mm of rain in the Hutt River catchment over three days"
+       ],
+       "metrics": {
+        "swell_m": 1.48,
+        "swell_period_s": 7.15,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 0.43,
+        "wind_kn": 6.1,
+        "gust_kn": 14.4,
+        "wind_from_deg": 25,
+        "onshore_kn": 2.6,
+        "rain_72h_mm": 31.8,
+        "max_surge_72h": 0.34,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 33.0,
+        "mean_wind_kn": 11.7,
+        "wind_from_deg": 353,
+        "max_swell_m": 1.58,
+        "swell_from_deg": 189
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 23.6,
+        "window_swell": 0.5,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.59
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 76
+        },
+        {
+         "time": "08:00",
+         "score": 76
+        },
+        {
+         "time": "09:00",
+         "score": 75
+        },
+        {
+         "time": "10:00",
+         "score": 75
+        },
+        {
+         "time": "11:00",
+         "score": 75
+        },
+        {
+         "time": "12:00",
+         "score": 73
+        },
+        {
+         "time": "13:00",
+         "score": 71
+        },
+        {
+         "time": "14:00",
+         "score": 71
+        },
+        {
+         "time": "15:00",
+         "score": 72
+        },
+        {
+         "time": "16:00",
+         "score": 73
+        },
+        {
+         "time": "17:00",
+         "score": 73
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "whitireia-park",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 68,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Likely clear",
+       "drivers": [
+        "Gusts to 43 kn",
+        "Onshore NW wind 14 kn"
+       ],
+       "metrics": {
+        "swell_m": 0.82,
+        "swell_period_s": 7.4,
+        "swell_from_deg": 341,
+        "swell_at_site_m": 0.11,
+        "wind_kn": 13.6,
+        "gust_kn": 43.3,
+        "wind_from_deg": 311,
+        "onshore_kn": 12.9,
+        "rain_72h_mm": 4.9,
+        "max_surge_72h": 0.34,
+        "sea_temp_c": 17.3
+       },
+       "day": {
+        "max_gust_kn": 47.0,
+        "mean_wind_kn": 19.3,
+        "wind_from_deg": 313,
+        "max_swell_m": 1.04,
+        "swell_from_deg": 335
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 32.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "12:00",
+         "m": 0.86
+        },
+        {
+         "type": "Low",
+         "time": "18:00",
+         "m": -0.03
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 41
+        },
+        {
+         "time": "08:00",
+         "score": 37
+        },
+        {
+         "time": "09:00",
+         "score": 35
+        },
+        {
+         "time": "10:00",
+         "score": 35
+        },
+        {
+         "time": "11:00",
+         "score": 38
+        },
+        {
+         "time": "12:00",
+         "score": 44
+        },
+        {
+         "time": "13:00",
+         "score": 50
+        },
+        {
+         "time": "14:00",
+         "score": 59
+        },
+        {
+         "time": "15:00",
+         "score": 64
+        },
+        {
+         "time": "16:00",
+         "score": 68
+        },
+        {
+         "time": "17:00",
+         "score": 73
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 99,
+       "rating": "Good",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Likely clear",
+       "drivers": [
+        "No significant swell, onshore wind or runoff forecast"
+       ],
+       "metrics": {
+        "swell_m": 0.58,
+        "swell_period_s": 6.0,
+        "swell_from_deg": 274,
+        "swell_at_site_m": 0.32,
+        "wind_kn": 3.9,
+        "gust_kn": 13.2,
+        "wind_from_deg": 41,
+        "onshore_kn": 1.3,
+        "rain_72h_mm": 5.8,
+        "max_surge_72h": 0.43,
+        "sea_temp_c": 17.3
+       },
+       "day": {
+        "max_gust_kn": 31.5,
+        "mean_wind_kn": 11.3,
+        "wind_from_deg": 353,
+        "max_swell_m": 0.6,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 0.8,
+        "rain_runoff": 0,
+        "window_swell": 0.0,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "Low",
+         "time": "06:00",
+         "m": -0.16
+        },
+        {
+         "type": "High",
+         "time": "12:00",
+         "m": 0.62
+        },
+        {
+         "type": "Low",
+         "time": "18:00",
+         "m": -0.17
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 99
+        },
+        {
+         "time": "08:00",
+         "score": 99
+        },
+        {
+         "time": "09:00",
+         "score": 99
+        },
+        {
+         "time": "10:00",
+         "score": 92
+        },
+        {
+         "time": "11:00",
+         "score": 88
+        },
+        {
+         "time": "12:00",
+         "score": 85
+        },
+        {
+         "time": "13:00",
+         "score": 83
+        },
+        {
+         "time": "14:00",
+         "score": 83
+        },
+        {
+         "time": "15:00",
+         "score": 85
+        },
+        {
+         "time": "16:00",
+         "score": 87
+        },
+        {
+         "time": "17:00",
+         "score": 87
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
