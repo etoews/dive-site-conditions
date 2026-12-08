@@ -51,7 +51,7 @@ To view the page locally: `cd site && python3 -m http.server`, then open <http:/
 
 ## Publishing
 
-The artifact is published from `site/`: `index.html`, `data/reports.json` and `data/map.json`. After each weekly run, republish `data/reports.json`.
+The artifact (slug `8c6caa79-203d-4b4b-8076-80e9c1fe5fef`, <https://claude.ai/artifact/JLjUdsydeUmfBLyo1NbMEE>) is published from `site/`: `index.html`, `data/reports.json` and `data/map.json`. After each weekly run, republish `data/reports.json`.
 
 ## Data and licences
 
