@@ -24,7 +24,7 @@ flowchart LR
 | `report/build_report.py` | Fetches forecasts, scores each site for Saturday and Sunday, writes the summary, and appends to `reports.json`. Logs each fetch, each site's score and the outcome. |
 | `tools/build_map.py` | Turns an OSM coastline extract into simplified land polygons, clipped to the map's bounding box. |
 | `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Makes no calls to other hosts. |
-| `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour and map assembly. |
+| `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour, LAWA parsing and map assembly. |
 
 ## Forecast inputs
 
