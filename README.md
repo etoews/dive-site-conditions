@@ -6,7 +6,7 @@ The page shows, from top to bottom:
 
 1. **Summary**: the better day, wind, gusts and Cook Strait swell for each day, how many sites rate Good, and the best bet.
 2. **Map**: the region's coastline with each site coloured by rating, plus a south-coast inset. A Saturday/Sunday toggle switches the map and table.
-3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, approximate tide turns, water temperature, and the reasons behind the rating.
+3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, swimming water quality from LAWA (for information, not scored), approximate tide turns, water temperature, and the reasons behind the rating.
 
 All the numbers come from `site/data/reports.json`, which the page loads and links to.
 
@@ -56,6 +56,7 @@ The artifact (slug `8c6caa79-203d-4b4b-8076-80e9c1fe5fef`, <https://claude.ai/ar
 ## Data and licences
 
 - Forecasts: [Open-Meteo](https://open-meteo.com/) Marine and Forecast APIs, CC BY 4.0.
+- Swimming water quality: [LAWA (Land, Air, Water Aotearoa)](https://www.lawa.org.nz/explore-data/swimming/) "Can I swim here?", for the nearest monitored beach to each site. Wellington statuses are Greater Wellington's hourly predictions, captured when the report is issued.
 - Coastline: © OpenStreetMap contributors, ODbL.
 
 The ratings are a guide, not a go/no-go. Check conditions at the site and dive within your training.

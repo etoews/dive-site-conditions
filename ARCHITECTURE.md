@@ -4,6 +4,7 @@
 flowchart LR
   OM[Open-Meteo<br/>Marine + Forecast APIs] --> B[report/build_report.py]
   S[sites.json<br/>site profiles] --> B
+  LAWA[LAWA Can I swim here?<br/>site pages + grade endpoint] --> LW[report/lawa.py] --> B
   B --> SC[report/scoring.py<br/>pure rules]
   SC --> B
   B -->|append weekend| R[site/data/reports.json]
@@ -19,6 +20,7 @@ flowchart LR
 |---|---|
 | `sites.json` | Site profiles: location, depth, level, direction the shore faces, swell exposure (direction, width, factor), runoff sensitivity and catchment point, and the open-water point used for swell and tide. |
 | `report/scoring.py` | Pure scoring rules, with no I/O. Everything tunable lives here. |
+| `report/lawa.py` | Reads each mapped LAWA site's current swimming status and long-term grade. LAWA has no documented API, so it parses the public site page and calls the grade endpoint that page uses. On any failure it records "Unavailable" and the report still builds. |
 | `report/build_report.py` | Fetches forecasts, scores each site for Saturday and Sunday, writes the summary, and appends to `reports.json`. Logs each fetch, each site's score and the outcome. |
 | `tools/build_map.py` | Turns an OSM coastline extract into simplified land polygons, clipped to the map's bounding box. |
 | `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Makes no calls to other hosts. |
@@ -29,6 +31,7 @@ flowchart LR
 - **Swell** comes from one open-water model point per area (Cook Strait for the south coast and harbour, offshore Tītahi Bay for Porirua), not the nearest grid cell. The marine model can't resolve the harbour or small bays, so each site's exposure scales open-water swell down to the site.
 - **Wind and gusts** come from the weather model at the site.
 - **Rain** comes from the weather model at the site's catchment point (for example the Hutt River catchment for harbour sites), summed over the 72 hours before 7am.
+- **Swimming water quality** comes from LAWA's "Can I swim here?" status for the nearest monitored beach (`lawa` in `sites.json`), captured at issue time. It is shown in the table and **never scored**. Whitireia Park has no monitored beach of its own, so it uses Plimmerton South Beach, 1.2 km across the harbour entrance.
 - **Tide** turns are local maxima and minima of the marine model's hourly sea level at the open-water point, so they are accurate to about an hour.
 
 ## Scoring (rules-v1)
@@ -48,4 +51,4 @@ The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35�
 
 ## Data file
 
-`site/data/reports.json` holds the schema version, sources, site profiles and an array of reports in weekend order. Each report holds the issue time, the weekend dates, the rules version, a structured summary, and per site per day: score, rating, best window, visibility outlook, reasons, the metrics at the middle of the best window, daily conditions, penalty breakdown, tide turns and hourly scores. Reports are keyed by Saturday's date, and a rerun replaces that key.
+`site/data/reports.json` holds the schema version, sources, site profiles and an array of reports in weekend order. Each report holds the issue time, the weekend dates, the rules version, a structured summary, per site the LAWA water quality at issue time, and per site per day: score, rating, best window, visibility outlook, reasons, the metrics at the middle of the best window, daily conditions, penalty breakdown, tide turns and hourly scores. Reports are keyed by Saturday's date, and a rerun replaces that key.

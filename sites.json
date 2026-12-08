@@ -1,5 +1,5 @@
 {
-  "note": "Exposure values are initial estimates from general knowledge, not local calibration. Verify with local divers and tune against logged dives. Swell comes from an open-water model point (marine_point); the site's swell exposure scales it to the site.",
+  "note": "Exposure values are initial estimates from general knowledge, not local calibration. Verify with local divers and tune against logged dives. Swell comes from an open-water model point (marine_point); the site's swell exposure scales it to the site. Each site's lawa entry is the nearest LAWA 'Can I swim here?' monitoring site; it is shown for information and does not affect the rating.",
   "sites": [
     {
       "id": "snorkel-trail",
@@ -27,6 +27,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Island Bay Surf Club",
+        "path": "/explore-data/wellington-region/swimming/island-bay-at-surf-club/swimsite",
+        "distance_km": 0.4
       }
     },
     {
@@ -55,6 +60,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Ōwhiro Bay",
+        "path": "/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
+        "distance_km": 0.6
       }
     },
     {
@@ -83,6 +93,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Ōwhiro Bay",
+        "path": "/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
+        "distance_km": 0.2
       }
     },
     {
@@ -111,6 +126,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Princess Bay",
+        "path": "/explore-data/wellington-region/swimming/princess-bay/swimsite",
+        "distance_km": 0.1
       }
     },
     {
@@ -139,6 +159,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Mahanga Bay",
+        "path": "/explore-data/wellington-region/swimming/mahanga-bay/swimsite",
+        "distance_km": 0.7
       }
     },
     {
@@ -167,6 +192,11 @@
         "lat": -41.375,
         "lon": 174.79,
         "label": "Cook Strait, off the south coast"
+      },
+      "lawa": {
+        "name": "Scorching Bay",
+        "path": "/explore-data/wellington-region/swimming/scorching-bay/swimsite",
+        "distance_km": 0.2
       }
     },
     {
@@ -195,6 +225,11 @@
         "lat": -41.125,
         "lon": 174.79,
         "label": "Offshore Tītahi Bay"
+      },
+      "lawa": {
+        "name": "Plimmerton South Beach",
+        "path": "/explore-data/wellington-region/swimming/south-beach-at-plimmerton/swimsite",
+        "distance_km": 1.2
       }
     }
   ]

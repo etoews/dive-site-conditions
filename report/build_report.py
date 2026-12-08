@@ -22,6 +22,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lawa  # noqa: E402
 import scoring  # noqa: E402
 
 log = logging.getLogger("build_report")
@@ -36,6 +37,9 @@ SOURCES = [
      "use": "Swell height, period and direction; sea level (tide); sea temperature", "licence": "CC BY 4.0"},
     {"name": "Open-Meteo Forecast API", "url": "https://open-meteo.com/en/docs",
      "use": "Wind, gusts and rainfall", "licence": "CC BY 4.0"},
+    {"name": "LAWA (Land, Air, Water Aotearoa), Can I swim here?", "url": "https://www.lawa.org.nz/explore-data/swimming/",
+     "use": "Swimming water quality status and long-term grade, for information only (not scored); "
+            "Wellington statuses are Greater Wellington predictions", "licence": "See lawa.org.nz terms"},
 ]
 
 
@@ -246,11 +250,26 @@ def summarise(days, site_results, sites):
     return {"headline": headline, "text": " ".join(parts), "days": per_day}
 
 
-def build(sites, issue_date, issued_at, fc):
+def water_quality(sites, issued_at, fetch=lawa.fetch):
+    """LAWA status per site at issue time, fetched once per LAWA site. Informational: never scored."""
+    cache, out = {}, {}
+    for site in sites:
+        cfg = site.get("lawa")
+        if not cfg:
+            continue
+        if cfg["path"] not in cache:
+            cache[cfg["path"]] = {**fetch(cfg), "checked_at": issued_at}
+        out[site["id"]] = {**cache[cfg["path"]], "distance_km": cfg.get("distance_km")}
+    return out
+
+
+def build(sites, issue_date, issued_at, fc, fetch_lawa=lawa.fetch):
     sat, sun = next_weekend(issue_date)
+    wq = water_quality(sites, issued_at, fetch_lawa)
     results = []
     for site in sites:
-        results.append({"id": site["id"], "days": [site_day(site, d, fc) for d in (sat, sun)]})
+        results.append({"id": site["id"], "water_quality": wq.get(site["id"]),
+                        "days": [site_day(site, d, fc) for d in (sat, sun)]})
         log.info("scored %s: %s", site["id"], ", ".join(f"{d['date']} {d['score']} {d['rating']}" for d in results[-1]["days"]))
     return {
         "id": sat.isoformat(),

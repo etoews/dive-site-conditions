@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wellington Weekend Warrior Dive Site Conditions Report</title>
-<meta name="claude:search" content="A weekly weekend forecast of scuba diving and snorkelling conditions at Wellington dive sites, issued each Wednesday. Shows a summary, a chart-style map of the sites coloured by rating, and a table of swell, wind, visibility, rain runoff, tide and water temperature per site. Similar to a surf report or marine forecast bulletin, with past weekends kept as history.">
+<meta name="claude:search" content="A weekly weekend forecast of scuba diving and snorkelling conditions at Wellington dive sites, issued each Wednesday. Shows a summary, a chart-style map of the sites coloured by rating, and a table of swell, wind, visibility, rain runoff, swimming water quality, tide and water temperature per site. Similar to a surf report or marine forecast bulletin, with past weekends kept as history.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;
 .day p{margin:8px 0 0;color:#d7e4ec;max-width:60ch}
 .big{font-size:clamp(30px,4vw,42px);font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800}
 .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;color:#0b1a22;white-space:nowrap}
+.r-Good,.q-low{background:var(--good);color:#fff}.q-medium{background:var(--fair)}.q-high{background:var(--no);color:#fff}.q-unknown{background:var(--na);color:#fff}
 .r-Good{background:var(--good);color:#fff}.r-Fair{background:var(--fair)}.r-Poor{background:var(--poor)}.r-Not{background:var(--no);color:#fff}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .bar h2{font-size:clamp(24px,3vw,32px)}
@@ -59,7 +60,7 @@ th{font-weight:600;color:var(--mute);text-align:left;font-size:13px;padding:8px 
 td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
-.site b{display:block}.site small{color:var(--mute)}
+.site{min-width:190px}.site b{display:block}.site small{color:var(--mute)}
 .why{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
 .hrs{display:flex;gap:2px;margin-top:6px}.hrs i{width:9px;height:14px;border-radius:2px}
 .nw{white-space:nowrap}
@@ -97,14 +98,14 @@ a{color:inherit}
 <section class="band" id="detail" style="padding-top:0"><div class="wrap">
   <div class="bar"><h2 id="tabletitle">Site detail</h2></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>#</th><th>Site</th><th>Rating</th><th>Best window</th><th class="n">Swell at site</th><th>Wind</th><th>Visibility</th><th class="n">Rain, 3 days</th><th>Tide</th><th class="n">Water</th></tr></thead>
+    <thead><tr><th>#</th><th>Site</th><th>Rating</th><th>Best window</th><th class="n">Swell at site</th><th>Wind</th><th>Visibility</th><th>Water quality (LAWA)</th><th class="n">Rain, 3 days</th><th>Tide</th><th class="n">Water</th></tr></thead>
     <tbody></tbody></table></div>
-  <p class="cap">Swell at site is the open-water swell scaled by each site's exposure. Wind and swell are for the middle of the best window. Rain is the total over the 72 hours before 7am in the catchment that drains towards the site. Tide times are approximate (hourly model).</p>
+  <p class="cap">Swell at site is the open-water swell scaled by each site's exposure. Wind and swell are for the middle of the best window. Rain is the total over the 72 hours before 7am in the catchment that drains towards the site. Tide times are approximate (hourly model). Water quality is LAWA's "Can I swim here?" status for the nearest monitored beach when the report was issued (Greater Wellington's hourly prediction), shown for information only: it does not affect the rating. Check LAWA before you dive, especially after rain.</p>
 </div></section>
 
 <section class="band" id="about" style="padding-top:0"><div class="wrap notes">
   <div><h3>How the ratings work</h3>
-    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
+    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
     <p id="rules"></p></div>
   <div><h3>Use it as a guide, not a go/no-go</h3>
     <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
@@ -188,6 +189,13 @@ function renderKey(){
   $('#key').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>focusSite(li.dataset.id)));
 }
 
+function wq(q){if(!q)return '—';
+  const safe=/^https:\/\/www\.lawa\.org\.nz\//.test(q.url||'');
+  const name=safe?`<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`:esc(q.name);
+  const lt=q.long_term?` · long-term grade ${esc(q.long_term.grade)}`:'';
+  const dist=q.distance_km!=null?`, ${esc(fmt(q.distance_km))} km away`:'';
+  return `<span class="chip q-${esc(q.level)}">${esc(q.status)}</span><br><small>${name}${dist}${lt}</small>`;}
+
 function renderTable(){
   $('#tbl tbody').innerHTML=rep.sites.map((r,i)=>{const st=site(r.id),d=r.days[day],m=d.metrics;
     const hrs=d.hourly.map(h=>`<i title="${esc(h.time)} ${esc(h.score)}" style="background:${scoreColour(h.score)}"></i>`).join('');
@@ -199,6 +207,7 @@ function renderTable(){
       <td class="n">${esc(fmt(m.swell_at_site_m))} m<br><small>${esc(compass(m.swell_from_deg))} ${esc(fmt(m.swell_m))} m, ${esc(fmt(m.swell_period_s,0))} s</small></td>
       <td><span class="nw">${esc(compass(m.wind_from_deg))} ${esc(fmt(m.wind_kn,0))} kn</span><br><small class="nw">gusts ${esc(fmt(m.gust_kn,0))} kn</small></td>
       <td>${esc(d.visibility)}</td>
+      <td>${wq(r.water_quality)}</td>
       <td class="n">${esc(fmt(m.rain_72h_mm,0))} mm</td>
       <td><small>${tides}</small></td>
       <td class="n">${esc(fmt(m.sea_temp_c))} °C</td></tr>`}).join('');
