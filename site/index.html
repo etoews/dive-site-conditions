@@ -24,13 +24,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;text-wrap:balance;margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.top{background:var(--band);color:var(--bandink)}
-.top h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:20ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:14px 0 0;color:#b9cfdc;font-size:14px}
-.meta label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:100%}
-.meta select{max-width:100%;font:inherit;font-size:16px;color:var(--band);background:#f2f7fa;border:0;border-radius:6px;padding:8px 10px;min-height:44px}
-.headline{font-size:clamp(24px,3vw,34px);font-weight:700;margin:28px 0 8px}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
+.top{background:var(--band);color:var(--bandink);padding-block:clamp(20px,2.6vw,36px)}
+.top h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin:10px 0 0;color:#b9cfdc;font-size:14px}
+.meta label{display:flex;align-items:center;gap:8px;max-width:100%}
+.meta select{max-width:100%;font:500 14px Inter,sans-serif;color:var(--band);background:#f2f7fa;border:0;border-radius:6px;padding:4px 8px;min-height:34px;cursor:pointer}
+@supports (appearance:base-select){
+  .meta select,.meta ::picker(select){appearance:base-select}
+  .meta ::picker(select){margin-top:4px;padding:4px;border:0;border-radius:8px;background:#f2f7fa;color:var(--band);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .meta option{padding:6px 10px;border-radius:4px}.meta option:checked{font-weight:600}}
+.headline{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:20px 0 4px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:12px}
 .day{background:rgba(255,255,255,.07);border-radius:10px;padding:16px 18px}
 .day h3{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .day p{margin:8px 0 0;color:#d7e4ec;max-width:60ch}
@@ -123,6 +127,12 @@ const DIRS=['N','NE','E','SE','S','SW','W','NW'];
 const compass=d=>d==null?'—':DIRS[Math.floor(((d%360)+22.5)/45)%8];
 const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
 const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})};
+// "12–13 December 2026"; spans months or years as needed.
+function weekendLabel(r){const [a,b]=r.weekend.map(s=>s.split('-').map(Number));
+  const M=(y,m)=>new Date(y,m-1,1).toLocaleDateString('en-NZ',{month:'long'});
+  if(a[0]!==b[0])return `${a[2]} ${M(a[0],a[1])} ${a[0]} – ${b[2]} ${M(b[0],b[1])} ${b[0]}`;
+  if(a[1]!==b[1])return `${a[2]} ${M(a[0],a[1])} – ${b[2]} ${M(b[0],b[1])} ${b[0]}`;
+  return `${a[2]}–${b[2]} ${M(b[0],b[1])} ${b[0]}`;}
 const scoreColour=s=>s>=75?RC.Good:s>=55?RC.Fair:s>=35?RC.Poor:RC['Not recommended'];
 const K=Math.cos(41.23*Math.PI/180);
 const VIEWS={
@@ -167,7 +177,7 @@ function focusSite(id){sel=id;renderTable();const row=document.getElementById('r
 
 function renderSummary(){
   const sm=rep.summary;
-  $('#issued').textContent='Issued '+new Date(rep.issued_at).toLocaleString('en-NZ',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Auckland'});
+  $('#issued').textContent='Forecasted '+new Date(rep.issued_at).toLocaleString('en-NZ',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Auckland'});
   $('#headline').textContent=sm.headline+'.';
   $('#days').innerHTML=sm.days.map(d=>{const c=d.conditions||{};return `<div class="day"><h3>${esc(fmtDate(d.date))}</h3>
     <p><span class="big">${esc(d.good_sites)}</span> of ${esc(rep.sites.length)} sites rated Good · average score ${esc(d.mean_score)}</p>
@@ -230,7 +240,7 @@ function renderNotes(){
 Promise.all(['data/reports.json','data/map.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))
 .then(([d,m])=>{DATA=d;MAP=m;
   const pick=$('#pick');
-  pick.innerHTML=[...DATA.reports].reverse().map(r=>`<option value="${esc(r.id)}">${esc(fmtDate(r.weekend[0]).replace(/^\w+ /,''))} – ${esc(fmtDate(r.weekend[1]).replace(/^\w+ /,''))}</option>`).join('');
+  pick.innerHTML=[...DATA.reports].reverse().map(r=>`<option value="${esc(r.id)}">${esc(weekendLabel(r))}</option>`).join('');
   pick.addEventListener('change',()=>{show(pick.value);renderNotes();});
   show(pick.value);renderNotes();
   for(const v of Object.values(VIEWS)){const [w,s,e,n]=v.box;$(v.el).style.aspectRatio=((e-w)*K/(n-s)).toFixed(3);}
