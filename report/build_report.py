@@ -34,12 +34,13 @@ USER_AGENT = "wellington-dive-conditions-report/1.0"
 SCHEMA_VERSION = 1
 SOURCES = [
     {"name": "Open-Meteo Marine API", "url": "https://open-meteo.com/en/docs/marine-weather-api",
-     "use": "Swell height, period and direction; sea level (tide); sea temperature", "licence": "CC BY 4.0"},
+     "use": "Swell height, period and direction; sea level (tide); sea temperature", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/"},
     {"name": "Open-Meteo Forecast API", "url": "https://open-meteo.com/en/docs",
-     "use": "Wind, gusts and rainfall", "licence": "CC BY 4.0"},
+     "use": "Wind, gusts and rainfall", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/"},
     {"name": "LAWA (Land, Air, Water Aotearoa), Can I swim here?", "url": "https://www.lawa.org.nz/explore-data/swimming/",
      "use": "Swimming water quality status and long-term grade, for information only (not scored); "
-            "Wellington statuses are Greater Wellington predictions", "licence": "See lawa.org.nz terms"},
+            "Wellington statuses are Greater Wellington predictions", "licence": "LAWA terms: non-commercial use, crediting LAWA and Greater Wellington",
+     "licence_url": "https://www.lawa.org.nz/terms/"},
 ]
 
 

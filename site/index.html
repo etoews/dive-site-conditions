@@ -69,6 +69,7 @@ tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
 .nw{white-space:nowrap}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;color:var(--mute);font-size:14px}
 .notes h3{font-size:20px;color:var(--ink);margin-bottom:6px}.notes p{margin:0 0 10px;max-width:65ch}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:10px}.srcs a{color:var(--ink);font-weight:600}.srcs small a{color:inherit;font-weight:400}
 a{color:inherit}
 .err{padding:40px max(5vw,16px);color:var(--no)}
 @media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}.side{display:contents}#key{order:-1}#northwrap{max-width:min(100%,340px)}}
@@ -114,7 +115,7 @@ a{color:inherit}
     <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
     <p id="sitesnote"></p></div>
   <div><h3>Sources</h3>
-    <p id="sources"></p></div>
+    <ul class="srcs" id="sources"></ul></div>
 </div></section>
 
 <script>
@@ -197,6 +198,9 @@ function renderKey(){
   $('#key').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>focusSite(li.dataset.id)));
 }
 
+// Only https links from the data become anchors; anything else stays plain text.
+const link=(url,text,strong)=>/^https:\/\//.test(url||'')?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`:(strong?`<b>${esc(text)}</b>`:esc(text));
+
 function wq(q){if(!q)return '—';
   const safe=/^https:\/\/www\.lawa\.org\.nz\//.test(q.url||'');
   const name=safe?`<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`:esc(q.name);
@@ -232,7 +236,8 @@ function show(id){rep=DATA.reports.find(r=>r.id===id)||DATA.reports.at(-1);day=0
   renderSummary();renderDay();}
 
 function renderNotes(){
-  $('#sources').textContent=DATA.sources.map(s=>`${s.name} (${s.use}; ${s.licence})`).join('. ')+'. '+MAP.attribution+'.';
+  const map={name:'OpenStreetMap',url:MAP.attribution_url,use:'Coastline for the maps',licence:MAP.attribution,licence_url:MAP.attribution_url};
+  $('#sources').innerHTML=[...DATA.sources,map].map(s=>`<li>${link(s.url,s.name,true)}<br>${esc(s.use)}<br><small>${link(s.licence_url,s.licence)}</small></li>`).join('');
   $('#sitesnote').textContent=DATA.sites_note;
   $('#rules').textContent='Rules version: '+rep.rules_version+'.';
 }

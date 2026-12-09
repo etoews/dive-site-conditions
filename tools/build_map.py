@@ -204,6 +204,7 @@ def build(overpass):
     return {
         "bbox": list(BBOX),
         "attribution": "Coastline © OpenStreetMap contributors (ODbL)",
+        "attribution_url": "https://www.openstreetmap.org/copyright",
         "land": out,
     }
 
