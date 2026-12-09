@@ -12,7 +12,7 @@
    IDEA: a hydrographic chart pinned in a dive shop, with this weekend's verdict pencilled on each site.
    PICTURE: the coastline drawn from OpenStreetMap, sites as numbered soundings coloured by rating: one large south-coast-and-harbour view, a small Porirua view.
    COLOUR and TYPE: deep Cook Strait blue band, chart sea and land, rating colours as the only accents; Archivo condensed + Inter.
-   LAYOUT: blue summary band, then the main map beside the Porirua view and site key, then the detail table, then the notes and sources. */
+   LAYOUT: blue summary band, then the main map beside the Porirua view and site key (key first on narrow screens), then the detail table, then the notes and sources. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1620);--ink:light-dark(#0e1c26,#e6eef3);--mute:light-dark(#53636e,#97a8b4);
 --line:light-dark(#dbe3e8,#20323f);--band:#0b3954;--bandink:#f2f7fa;
@@ -71,7 +71,7 @@ tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
 .notes h3{font-size:20px;color:var(--ink);margin-bottom:6px}.notes p{margin:0 0 10px;max-width:65ch}
 a{color:inherit}
 .err{padding:40px max(5vw,16px);color:var(--no)}
-@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}#northwrap{max-width:min(100%,340px)}}
+@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}.side{display:contents}#key{order:-1}#northwrap{max-width:min(100%,340px)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
 @media(prefers-reduced-motion:no-preference){.mk{transition:transform .15s}.mk:hover{transform:scale(1.15)}}
 </style>
