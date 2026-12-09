@@ -23,7 +23,7 @@ flowchart LR
 | `report/lawa.py` | Reads each mapped LAWA site's current swimming status and long-term grade. LAWA has no documented API, so it parses the public site page and calls the grade endpoint that page uses. On any failure it records "Unavailable" and the report still builds. |
 | `report/build_report.py` | Fetches forecasts, scores each site for Saturday and Sunday, writes the summary, and appends to `reports.json`. Logs each fetch, each site's score and the outcome. |
 | `tools/build_map.py` | Turns an OSM coastline extract into simplified land polygons, clipped to the map's bounding box. |
-| `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Makes no calls to other hosts. |
+| `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Draws two map views from the same coastline (south coast and harbour; Whitireia Park) and numbers sites in `sites.json` order, so past reports renumber consistently. Makes no calls to other hosts. |
 | `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour, LAWA parsing and map assembly. |
 
 ## Forecast inputs

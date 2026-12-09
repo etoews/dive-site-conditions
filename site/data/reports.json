@@ -23,26 +23,26 @@
  ],
  "sites": [
   {
-   "id": "snorkel-trail",
-   "name": "Island Bay snorkel trail",
+   "id": "owhiro-bay",
+   "name": "Ōwhiro Bay",
    "area": "South coast",
-   "lat": -41.3458,
-   "lon": 174.7765,
-   "depth": "1–5 m",
-   "level": "Beginner",
-   "notes": "Shallow trail in the lee of Taputeranga Island, Taputeranga Marine Reserve.",
-   "faces_deg": 180,
+   "lat": -41.3465,
+   "lon": 174.757,
+   "depth": "to 12 m",
+   "level": "Intermediate",
+   "notes": "Open bay at the western end of the marine reserve, with a stream mouth.",
+   "faces_deg": 195,
    "swell": {
-    "from_deg": 180,
-    "half_width_deg": 70,
-    "exposure": 0.5
+    "from_deg": 200,
+    "half_width_deg": 85,
+    "exposure": 1.0
    },
-   "shallow": true,
+   "shallow": false,
    "runoff": {
-    "sensitivity": 0.3,
-    "lat": -41.33,
-    "lon": 174.77,
-    "label": "Island Bay catchment"
+    "sensitivity": 0.7,
+    "lat": -41.335,
+    "lon": 174.76,
+    "label": "Ōwhiro Stream catchment"
    },
    "marine_point": {
     "lat": -41.375,
@@ -50,9 +50,9 @@
     "label": "Cook Strait, off the south coast"
    },
    "lawa": {
-    "name": "Island Bay Surf Club",
-    "path": "/explore-data/wellington-region/swimming/island-bay-at-surf-club/swimsite",
-    "distance_km": 0.4
+    "name": "Ōwhiro Bay",
+    "path": "/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
+    "distance_km": 0.2
    }
   },
   {
@@ -89,26 +89,26 @@
    }
   },
   {
-   "id": "owhiro-bay",
-   "name": "Ōwhiro Bay",
+   "id": "snorkel-trail",
+   "name": "Island Bay snorkel trail",
    "area": "South coast",
-   "lat": -41.3465,
-   "lon": 174.757,
-   "depth": "to 12 m",
-   "level": "Intermediate",
-   "notes": "Open bay at the western end of the marine reserve, with a stream mouth.",
-   "faces_deg": 195,
+   "lat": -41.3458,
+   "lon": 174.7765,
+   "depth": "1–5 m",
+   "level": "Beginner",
+   "notes": "Shallow trail in the lee of Taputeranga Island, Taputeranga Marine Reserve.",
+   "faces_deg": 180,
    "swell": {
-    "from_deg": 200,
-    "half_width_deg": 85,
-    "exposure": 1.0
+    "from_deg": 180,
+    "half_width_deg": 70,
+    "exposure": 0.5
    },
-   "shallow": false,
+   "shallow": true,
    "runoff": {
-    "sensitivity": 0.7,
-    "lat": -41.335,
-    "lon": 174.76,
-    "label": "Ōwhiro Stream catchment"
+    "sensitivity": 0.3,
+    "lat": -41.33,
+    "lon": 174.77,
+    "label": "Island Bay catchment"
    },
    "marine_point": {
     "lat": -41.375,
@@ -116,9 +116,9 @@
     "label": "Cook Strait, off the south coast"
    },
    "lawa": {
-    "name": "Ōwhiro Bay",
-    "path": "/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
-    "distance_km": 0.2
+    "name": "Island Bay Surf Club",
+    "path": "/explore-data/wellington-region/swimming/island-bay-at-surf-club/swimsite",
+    "distance_km": 0.4
    }
   },
   {
@@ -155,39 +155,6 @@
    }
   },
   {
-   "id": "kau-bay",
-   "name": "Kau Bay",
-   "area": "Harbour",
-   "lat": -41.2869,
-   "lon": 174.8311,
-   "depth": "to 10 m",
-   "level": "Beginner",
-   "notes": "Harbour shore dive on the Miramar Peninsula; a common training site.",
-   "faces_deg": 60,
-   "swell": {
-    "from_deg": 180,
-    "half_width_deg": 40,
-    "exposure": 0.15
-   },
-   "shallow": false,
-   "runoff": {
-    "sensitivity": 1.0,
-    "lat": -41.05,
-    "lon": 175.1,
-    "label": "Hutt River catchment"
-   },
-   "marine_point": {
-    "lat": -41.375,
-    "lon": 174.79,
-    "label": "Cook Strait, off the south coast"
-   },
-   "lawa": {
-    "name": "Mahanga Bay",
-    "path": "/explore-data/wellington-region/swimming/mahanga-bay/swimsite",
-    "distance_km": 0.7
-   }
-  },
-  {
    "id": "scorching-bay",
    "name": "Scorching Bay",
    "area": "Harbour",
@@ -218,6 +185,39 @@
     "name": "Scorching Bay",
     "path": "/explore-data/wellington-region/swimming/scorching-bay/swimsite",
     "distance_km": 0.2
+   }
+  },
+  {
+   "id": "kau-bay",
+   "name": "Kau Bay",
+   "area": "Harbour",
+   "lat": -41.2869,
+   "lon": 174.8311,
+   "depth": "to 10 m",
+   "level": "Beginner",
+   "notes": "Harbour shore dive on the Miramar Peninsula; a common training site.",
+   "faces_deg": 60,
+   "swell": {
+    "from_deg": 180,
+    "half_width_deg": 40,
+    "exposure": 0.15
+   },
+   "shallow": false,
+   "runoff": {
+    "sensitivity": 1.0,
+    "lat": -41.05,
+    "lon": 175.1,
+    "label": "Hutt River catchment"
+   },
+   "marine_point": {
+    "lat": -41.375,
+    "lon": 174.79,
+    "label": "Cook Strait, off the south coast"
+   },
+   "lawa": {
+    "name": "Mahanga Bay",
+    "path": "/explore-data/wellington-region/swimming/mahanga-bay/swimsite",
+    "distance_km": 0.7
    }
   },
   {
@@ -312,46 +312,46 @@
    },
    "sites": [
     {
-     "id": "snorkel-trail",
+     "id": "owhiro-bay",
      "water_quality": {
-      "name": "Island Bay Surf Club",
-      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/island-bay-at-surf-club/swimsite",
-      "distance_km": 0.4,
+      "name": "Ōwhiro Bay",
+      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
+      "distance_km": 0.2,
       "status": "Suitable for swimming",
       "level": "low",
       "basis": "Predicted water quality 6:15 am today",
       "long_term": {
        "grade": "Poor",
-       "hazen95_enterococci": 760
+       "hazen95_enterococci": 1200
       },
       "checked_at": "2026-12-09T07:22:28+13:00"
      },
      "days": [
       {
        "date": "2026-12-12",
-       "score": 63,
-       "rating": "Fair",
+       "score": 50,
+       "rating": "Poor",
        "best_window": {
         "start": "15:00",
         "end": "18:00"
        },
-       "visibility": "Possibly reduced",
+       "visibility": "Likely poor",
        "drivers": [
-        "Gusts to 43 kn",
         "Swell in the past three days may have stirred up sediment",
+        "Gusts to 43 kn",
         "Onshore SW wind 15 kn"
        ],
        "metrics": {
         "swell_m": 1.3,
         "swell_period_s": 4.8,
         "swell_from_deg": 302,
-        "swell_at_site_m": 0.07,
+        "swell_at_site_m": 0.13,
         "wind_kn": 15.2,
         "gust_kn": 43.2,
         "wind_from_deg": 221,
-        "onshore_kn": 11.5,
+        "onshore_kn": 13.7,
         "rain_72h_mm": 3.4,
-        "max_surge_72h": 0.84,
+        "max_surge_72h": 1.22,
         "sea_temp_c": 16.7
        },
        "day": {
@@ -362,10 +362,10 @@
         "swell_from_deg": 191
        },
        "penalties": {
-        "swell_history": 11.0,
+        "swell_history": 20.5,
         "rain_runoff": 0,
         "window_swell": 0.0,
-        "window_wind": 25.7
+        "window_wind": 29.8
        },
        "tides": [
         {
@@ -387,61 +387,61 @@
        "hourly": [
         {
          "time": "07:00",
-         "score": 46
+         "score": 30
         },
         {
          "time": "08:00",
-         "score": 47
+         "score": 31
         },
         {
          "time": "09:00",
-         "score": 59
+         "score": 42
         },
         {
          "time": "10:00",
-         "score": 63
+         "score": 46
         },
         {
          "time": "11:00",
-         "score": 50
+         "score": 33
         },
         {
          "time": "12:00",
-         "score": 48
+         "score": 31
         },
         {
          "time": "13:00",
-         "score": 53
+         "score": 35
         },
         {
          "time": "14:00",
-         "score": 61
+         "score": 38
         },
         {
          "time": "15:00",
-         "score": 65
+         "score": 50
         },
         {
          "time": "16:00",
-         "score": 60
+         "score": 45
         },
         {
          "time": "17:00",
-         "score": 64
+         "score": 53
         }
        ]
       },
       {
        "date": "2026-12-13",
-       "score": 35,
-       "rating": "Poor",
+       "score": 4,
+       "rating": "Not recommended",
        "best_window": {
         "start": "07:00",
         "end": "10:00"
        },
-       "visibility": "Possibly reduced",
+       "visibility": "Likely poor",
        "drivers": [
-        "S swell 2.1 m at 8 s reaches the site as about 1.0 m",
+        "S swell 2.1 m at 8 s reaches the site as about 2.1 m",
         "Swell in the past three days may have stirred up sediment",
         "Gusts to 32 kn"
        ],
@@ -449,13 +449,13 @@
         "swell_m": 2.12,
         "swell_period_s": 8.1,
         "swell_from_deg": 188,
-        "swell_at_site_m": 1.04,
+        "swell_at_site_m": 2.07,
         "wind_kn": 15.1,
         "gust_kn": 32.5,
         "wind_from_deg": 356,
         "onshore_kn": 0.0,
         "rain_72h_mm": 3.4,
-        "max_surge_72h": 1.04,
+        "max_surge_72h": 1.48,
         "sea_temp_c": 16.8
        },
        "day": {
@@ -466,9 +466,9 @@
         "swell_from_deg": 187
        },
        "penalties": {
-        "swell_history": 16.0,
+        "swell_history": 25,
         "rain_runoff": 0,
-        "window_swell": 44.4,
+        "window_swell": 68.1,
         "window_wind": 4.4
        },
        "tides": [
@@ -486,47 +486,47 @@
        "hourly": [
         {
          "time": "07:00",
-         "score": 42
+         "score": 9
         },
         {
          "time": "08:00",
-         "score": 36
+         "score": 2
         },
         {
          "time": "09:00",
-         "score": 27
+         "score": 0
         },
         {
          "time": "10:00",
-         "score": 21
+         "score": 0
         },
         {
          "time": "11:00",
-         "score": 18
+         "score": 0
         },
         {
          "time": "12:00",
-         "score": 18
+         "score": 0
         },
         {
          "time": "13:00",
-         "score": 17
+         "score": 0
         },
         {
          "time": "14:00",
-         "score": 15
+         "score": 0
         },
         {
          "time": "15:00",
-         "score": 12
+         "score": 0
         },
         {
          "time": "16:00",
-         "score": 11
+         "score": 0
         },
         {
          "time": "17:00",
-         "score": 13
+         "score": 0
         }
        ]
       }
@@ -754,46 +754,46 @@
      ]
     },
     {
-     "id": "owhiro-bay",
+     "id": "snorkel-trail",
      "water_quality": {
-      "name": "Ōwhiro Bay",
-      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/owhiro-bay/swimsite",
-      "distance_km": 0.2,
+      "name": "Island Bay Surf Club",
+      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/island-bay-at-surf-club/swimsite",
+      "distance_km": 0.4,
       "status": "Suitable for swimming",
       "level": "low",
       "basis": "Predicted water quality 6:15 am today",
       "long_term": {
        "grade": "Poor",
-       "hazen95_enterococci": 1200
+       "hazen95_enterococci": 760
       },
       "checked_at": "2026-12-09T07:22:28+13:00"
      },
      "days": [
       {
        "date": "2026-12-12",
-       "score": 50,
-       "rating": "Poor",
+       "score": 63,
+       "rating": "Fair",
        "best_window": {
         "start": "15:00",
         "end": "18:00"
        },
-       "visibility": "Likely poor",
+       "visibility": "Possibly reduced",
        "drivers": [
-        "Swell in the past three days may have stirred up sediment",
         "Gusts to 43 kn",
+        "Swell in the past three days may have stirred up sediment",
         "Onshore SW wind 15 kn"
        ],
        "metrics": {
         "swell_m": 1.3,
         "swell_period_s": 4.8,
         "swell_from_deg": 302,
-        "swell_at_site_m": 0.13,
+        "swell_at_site_m": 0.07,
         "wind_kn": 15.2,
         "gust_kn": 43.2,
         "wind_from_deg": 221,
-        "onshore_kn": 13.7,
+        "onshore_kn": 11.5,
         "rain_72h_mm": 3.4,
-        "max_surge_72h": 1.22,
+        "max_surge_72h": 0.84,
         "sea_temp_c": 16.7
        },
        "day": {
@@ -804,10 +804,10 @@
         "swell_from_deg": 191
        },
        "penalties": {
-        "swell_history": 20.5,
+        "swell_history": 11.0,
         "rain_runoff": 0,
         "window_swell": 0.0,
-        "window_wind": 29.8
+        "window_wind": 25.7
        },
        "tides": [
         {
@@ -829,61 +829,61 @@
        "hourly": [
         {
          "time": "07:00",
-         "score": 30
-        },
-        {
-         "time": "08:00",
-         "score": 31
-        },
-        {
-         "time": "09:00",
-         "score": 42
-        },
-        {
-         "time": "10:00",
          "score": 46
         },
         {
+         "time": "08:00",
+         "score": 47
+        },
+        {
+         "time": "09:00",
+         "score": 59
+        },
+        {
+         "time": "10:00",
+         "score": 63
+        },
+        {
          "time": "11:00",
-         "score": 33
-        },
-        {
-         "time": "12:00",
-         "score": 31
-        },
-        {
-         "time": "13:00",
-         "score": 35
-        },
-        {
-         "time": "14:00",
-         "score": 38
-        },
-        {
-         "time": "15:00",
          "score": 50
         },
         {
+         "time": "12:00",
+         "score": 48
+        },
+        {
+         "time": "13:00",
+         "score": 53
+        },
+        {
+         "time": "14:00",
+         "score": 61
+        },
+        {
+         "time": "15:00",
+         "score": 65
+        },
+        {
          "time": "16:00",
-         "score": 45
+         "score": 60
         },
         {
          "time": "17:00",
-         "score": 53
+         "score": 64
         }
        ]
       },
       {
        "date": "2026-12-13",
-       "score": 4,
-       "rating": "Not recommended",
+       "score": 35,
+       "rating": "Poor",
        "best_window": {
         "start": "07:00",
         "end": "10:00"
        },
-       "visibility": "Likely poor",
+       "visibility": "Possibly reduced",
        "drivers": [
-        "S swell 2.1 m at 8 s reaches the site as about 2.1 m",
+        "S swell 2.1 m at 8 s reaches the site as about 1.0 m",
         "Swell in the past three days may have stirred up sediment",
         "Gusts to 32 kn"
        ],
@@ -891,13 +891,13 @@
         "swell_m": 2.12,
         "swell_period_s": 8.1,
         "swell_from_deg": 188,
-        "swell_at_site_m": 2.07,
+        "swell_at_site_m": 1.04,
         "wind_kn": 15.1,
         "gust_kn": 32.5,
         "wind_from_deg": 356,
         "onshore_kn": 0.0,
         "rain_72h_mm": 3.4,
-        "max_surge_72h": 1.48,
+        "max_surge_72h": 1.04,
         "sea_temp_c": 16.8
        },
        "day": {
@@ -908,9 +908,9 @@
         "swell_from_deg": 187
        },
        "penalties": {
-        "swell_history": 25,
+        "swell_history": 16.0,
         "rain_runoff": 0,
-        "window_swell": 68.1,
+        "window_swell": 44.4,
         "window_wind": 4.4
        },
        "tides": [
@@ -928,47 +928,47 @@
        "hourly": [
         {
          "time": "07:00",
-         "score": 9
+         "score": 42
         },
         {
          "time": "08:00",
-         "score": 2
+         "score": 36
         },
         {
          "time": "09:00",
-         "score": 0
+         "score": 27
         },
         {
          "time": "10:00",
-         "score": 0
+         "score": 21
         },
         {
          "time": "11:00",
-         "score": 0
+         "score": 18
         },
         {
          "time": "12:00",
-         "score": 0
+         "score": 18
         },
         {
          "time": "13:00",
-         "score": 0
+         "score": 17
         },
         {
          "time": "14:00",
-         "score": 0
+         "score": 15
         },
         {
          "time": "15:00",
-         "score": 0
+         "score": 12
         },
         {
          "time": "16:00",
-         "score": 0
+         "score": 11
         },
         {
          "time": "17:00",
-         "score": 0
+         "score": 13
         }
        ]
       }
@@ -1196,224 +1196,6 @@
      ]
     },
     {
-     "id": "kau-bay",
-     "water_quality": {
-      "name": "Mahanga Bay",
-      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/mahanga-bay/swimsite",
-      "distance_km": 0.7,
-      "status": "Suitable for swimming",
-      "level": "low",
-      "basis": "Predicted water quality 6:15 am today",
-      "long_term": {
-       "grade": "Fair",
-       "hazen95_enterococci": 218
-      },
-      "checked_at": "2026-12-09T07:22:28+13:00"
-     },
-     "days": [
-      {
-       "date": "2026-12-12",
-       "score": 63,
-       "rating": "Fair",
-       "best_window": {
-        "start": "15:00",
-        "end": "18:00"
-       },
-       "visibility": "Likely poor",
-       "drivers": [
-        "31 mm of rain in the Hutt River catchment over three days",
-        "Gusts to 38 kn"
-       ],
-       "metrics": {
-        "swell_m": 1.3,
-        "swell_period_s": 4.8,
-        "swell_from_deg": 302,
-        "swell_at_site_m": 0.02,
-        "wind_kn": 10.8,
-        "gust_kn": 37.7,
-        "wind_from_deg": 251,
-        "onshore_kn": 0.0,
-        "rain_72h_mm": 31.1,
-        "max_surge_72h": 0.17,
-        "sea_temp_c": 16.7
-       },
-       "day": {
-        "max_gust_kn": 42.8,
-        "mean_wind_kn": 15.6,
-        "wind_from_deg": 300,
-        "max_swell_m": 1.3,
-        "swell_from_deg": 191
-       },
-       "penalties": {
-        "swell_history": 0,
-        "rain_runoff": 26.1,
-        "window_swell": 0.0,
-        "window_wind": 10.8
-       },
-       "tides": [
-        {
-         "type": "High",
-         "time": "08:00",
-         "m": 0.77
-        },
-        {
-         "type": "Low",
-         "time": "14:00",
-         "m": 0.03
-        },
-        {
-         "type": "High",
-         "time": "20:00",
-         "m": 0.61
-        }
-       ],
-       "hourly": [
-        {
-         "time": "07:00",
-         "score": 50
-        },
-        {
-         "time": "08:00",
-         "score": 55
-        },
-        {
-         "time": "09:00",
-         "score": 57
-        },
-        {
-         "time": "10:00",
-         "score": 66
-        },
-        {
-         "time": "11:00",
-         "score": 63
-        },
-        {
-         "time": "12:00",
-         "score": 56
-        },
-        {
-         "time": "13:00",
-         "score": 57
-        },
-        {
-         "time": "14:00",
-         "score": 57
-        },
-        {
-         "time": "15:00",
-         "score": 59
-        },
-        {
-         "time": "16:00",
-         "score": 62
-        },
-        {
-         "time": "17:00",
-         "score": 68
-        }
-       ]
-      },
-      {
-       "date": "2026-12-13",
-       "score": 70,
-       "rating": "Fair",
-       "best_window": {
-        "start": "07:00",
-        "end": "10:00"
-       },
-       "visibility": "Likely poor",
-       "drivers": [
-        "34 mm of rain in the Hutt River catchment over three days"
-       ],
-       "metrics": {
-        "swell_m": 2.12,
-        "swell_period_s": 8.1,
-        "swell_from_deg": 188,
-        "swell_at_site_m": 0.3,
-        "wind_kn": 12.0,
-        "gust_kn": 26.0,
-        "wind_from_deg": 0,
-        "onshore_kn": 6.0,
-        "rain_72h_mm": 33.9,
-        "max_surge_72h": 0.21,
-        "sea_temp_c": 16.8
-       },
-       "day": {
-        "max_gust_kn": 40.6,
-        "mean_wind_kn": 15.6,
-        "wind_from_deg": 348,
-        "max_swell_m": 2.22,
-        "swell_from_deg": 187
-       },
-       "penalties": {
-        "swell_history": 0,
-        "rain_runoff": 28.9,
-        "window_swell": 0.0,
-        "window_wind": 0.0
-       },
-       "tides": [
-        {
-         "type": "High",
-         "time": "08:00",
-         "m": 0.57
-        },
-        {
-         "type": "Low",
-         "time": "15:00",
-         "m": -0.19
-        }
-       ],
-       "hourly": [
-        {
-         "time": "07:00",
-         "score": 71
-        },
-        {
-         "time": "08:00",
-         "score": 71
-        },
-        {
-         "time": "09:00",
-         "score": 71
-        },
-        {
-         "time": "10:00",
-         "score": 68
-        },
-        {
-         "time": "11:00",
-         "score": 65
-        },
-        {
-         "time": "12:00",
-         "score": 62
-        },
-        {
-         "time": "13:00",
-         "score": 60
-        },
-        {
-         "time": "14:00",
-         "score": 59
-        },
-        {
-         "time": "15:00",
-         "score": 57
-        },
-        {
-         "time": "16:00",
-         "score": 55
-        },
-        {
-         "time": "17:00",
-         "score": 54
-        }
-       ]
-      }
-     ]
-    },
-    {
      "id": "scorching-bay",
      "water_quality": {
       "name": "Scorching Bay",
@@ -1627,6 +1409,224 @@
         {
          "time": "17:00",
          "score": 49
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kau-bay",
+     "water_quality": {
+      "name": "Mahanga Bay",
+      "url": "https://www.lawa.org.nz/explore-data/wellington-region/swimming/mahanga-bay/swimsite",
+      "distance_km": 0.7,
+      "status": "Suitable for swimming",
+      "level": "low",
+      "basis": "Predicted water quality 6:15 am today",
+      "long_term": {
+       "grade": "Fair",
+       "hazen95_enterococci": 218
+      },
+      "checked_at": "2026-12-09T07:22:28+13:00"
+     },
+     "days": [
+      {
+       "date": "2026-12-12",
+       "score": 63,
+       "rating": "Fair",
+       "best_window": {
+        "start": "15:00",
+        "end": "18:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "31 mm of rain in the Hutt River catchment over three days",
+        "Gusts to 38 kn"
+       ],
+       "metrics": {
+        "swell_m": 1.3,
+        "swell_period_s": 4.8,
+        "swell_from_deg": 302,
+        "swell_at_site_m": 0.02,
+        "wind_kn": 10.8,
+        "gust_kn": 37.7,
+        "wind_from_deg": 251,
+        "onshore_kn": 0.0,
+        "rain_72h_mm": 31.1,
+        "max_surge_72h": 0.17,
+        "sea_temp_c": 16.7
+       },
+       "day": {
+        "max_gust_kn": 42.8,
+        "mean_wind_kn": 15.6,
+        "wind_from_deg": 300,
+        "max_swell_m": 1.3,
+        "swell_from_deg": 191
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 26.1,
+        "window_swell": 0.0,
+        "window_wind": 10.8
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.77
+        },
+        {
+         "type": "Low",
+         "time": "14:00",
+         "m": 0.03
+        },
+        {
+         "type": "High",
+         "time": "20:00",
+         "m": 0.61
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 50
+        },
+        {
+         "time": "08:00",
+         "score": 55
+        },
+        {
+         "time": "09:00",
+         "score": 57
+        },
+        {
+         "time": "10:00",
+         "score": 66
+        },
+        {
+         "time": "11:00",
+         "score": 63
+        },
+        {
+         "time": "12:00",
+         "score": 56
+        },
+        {
+         "time": "13:00",
+         "score": 57
+        },
+        {
+         "time": "14:00",
+         "score": 57
+        },
+        {
+         "time": "15:00",
+         "score": 59
+        },
+        {
+         "time": "16:00",
+         "score": 62
+        },
+        {
+         "time": "17:00",
+         "score": 68
+        }
+       ]
+      },
+      {
+       "date": "2026-12-13",
+       "score": 70,
+       "rating": "Fair",
+       "best_window": {
+        "start": "07:00",
+        "end": "10:00"
+       },
+       "visibility": "Likely poor",
+       "drivers": [
+        "34 mm of rain in the Hutt River catchment over three days"
+       ],
+       "metrics": {
+        "swell_m": 2.12,
+        "swell_period_s": 8.1,
+        "swell_from_deg": 188,
+        "swell_at_site_m": 0.3,
+        "wind_kn": 12.0,
+        "gust_kn": 26.0,
+        "wind_from_deg": 0,
+        "onshore_kn": 6.0,
+        "rain_72h_mm": 33.9,
+        "max_surge_72h": 0.21,
+        "sea_temp_c": 16.8
+       },
+       "day": {
+        "max_gust_kn": 40.6,
+        "mean_wind_kn": 15.6,
+        "wind_from_deg": 348,
+        "max_swell_m": 2.22,
+        "swell_from_deg": 187
+       },
+       "penalties": {
+        "swell_history": 0,
+        "rain_runoff": 28.9,
+        "window_swell": 0.0,
+        "window_wind": 0.0
+       },
+       "tides": [
+        {
+         "type": "High",
+         "time": "08:00",
+         "m": 0.57
+        },
+        {
+         "type": "Low",
+         "time": "15:00",
+         "m": -0.19
+        }
+       ],
+       "hourly": [
+        {
+         "time": "07:00",
+         "score": 71
+        },
+        {
+         "time": "08:00",
+         "score": 71
+        },
+        {
+         "time": "09:00",
+         "score": 71
+        },
+        {
+         "time": "10:00",
+         "score": 68
+        },
+        {
+         "time": "11:00",
+         "score": 65
+        },
+        {
+         "time": "12:00",
+         "score": 62
+        },
+        {
+         "time": "13:00",
+         "score": 60
+        },
+        {
+         "time": "14:00",
+         "score": 59
+        },
+        {
+         "time": "15:00",
+         "score": 57
+        },
+        {
+         "time": "16:00",
+         "score": 55
+        },
+        {
+         "time": "17:00",
+         "score": 54
         }
        ]
       }

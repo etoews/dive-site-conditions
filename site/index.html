@@ -10,9 +10,9 @@
 <style>
 /* VOICE: a marine forecast bulletin for weekend divers: plain, exact, quick to act on.
    IDEA: a hydrographic chart pinned in a dive shop, with this weekend's verdict pencilled on each site.
-   PICTURE: the region's coastline drawn from OpenStreetMap, sites as numbered soundings coloured by rating, south-coast inset.
+   PICTURE: the coastline drawn from OpenStreetMap, sites as numbered soundings coloured by rating: one large south-coast-and-harbour view, a small Porirua view.
    COLOUR and TYPE: deep Cook Strait blue band, chart sea and land, rating colours as the only accents; Archivo condensed + Inter.
-   LAYOUT: blue summary band, then map with inset and site key, then the detail table, then the data notes. */
+   LAYOUT: blue summary band, then the main map beside the Porirua view and site key, then the detail table, then the notes and sources. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1620);--ink:light-dark(#0e1c26,#e6eef3);--mute:light-dark(#53636e,#97a8b4);
 --line:light-dark(#dbe3e8,#20323f);--band:#0b3954;--bandink:#f2f7fa;
@@ -44,10 +44,9 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;
 .seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--band);color:#fff}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--fair);outline-offset:2px}
-.maps{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.maps{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
 .fig{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sea)}
 .fig>svg{display:block;width:100%;height:100%}
-#mainmap{aspect-ratio:0.62}#inset{aspect-ratio:1.55}
 .side{display:grid;gap:16px}
 .cap{font-size:13px;color:var(--mute);margin:6px 2px 0}
 .key{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -68,7 +67,7 @@ tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
 .notes h3{font-size:20px;color:var(--ink);margin-bottom:6px}.notes p{margin:0 0 10px;max-width:65ch}
 a{color:inherit}
 .err{padding:40px max(5vw,16px);color:var(--no)}
-@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}#northwrap{max-width:min(100%,340px)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
 @media(prefers-reduced-motion:no-preference){.mk{transition:transform .15s}.mk:hover{transform:scale(1.15)}}
 </style>
@@ -87,9 +86,9 @@ a{color:inherit}
   <div class="bar"><h2 id="maptitle">Sites</h2>
     <div class="seg" role="group" aria-label="Day" id="dayseg"></div></div>
   <div class="maps">
-    <div><div class="fig" id="mainmap"></div><p class="cap">Whole region. The box marks the south-coast detail.</p></div>
+    <div><div class="fig" id="mainmap"></div><p class="cap">South coast and harbour.</p></div>
     <div class="side">
-      <div><div class="fig" id="inset"></div><p class="cap">South coast detail: Taputeranga Marine Reserve and Princess Bay.</p></div>
+      <div id="northwrap"><div class="fig" id="northmap"></div><p class="cap">Whitireia Park, Porirua, about 28 km north of the south coast.</p></div>
       <ul class="key" id="key" aria-label="Sites by number"></ul>
     </div>
   </div>
@@ -110,8 +109,7 @@ a{color:inherit}
   <div><h3>Use it as a guide, not a go/no-go</h3>
     <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
     <p id="sitesnote"></p></div>
-  <div><h3>The data</h3>
-    <p>Every number on this page comes from the report data, which gains a new weekend each Wednesday and keeps past weekends: <a href="data/reports.json">reports.json</a>. The map is drawn from <a href="data/map.json">map.json</a>.</p>
+  <div><h3>Sources</h3>
     <p id="sources"></p></div>
 </div></section>
 
@@ -126,38 +124,38 @@ const compass=d=>d==null?'—':DIRS[Math.floor(((d%360)+22.5)/45)%8];
 const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
 const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})};
 const scoreColour=s=>s>=75?RC.Good:s>=55?RC.Fair:s>=35?RC.Poor:RC['Not recommended'];
-const INSET=[174.745,-41.357,174.801,-41.335];
-let DATA,MAP,rep,day=0,sel=null;
+const K=Math.cos(41.23*Math.PI/180);
+const VIEWS={
+  main:{el:'#mainmap',box:[174.735,-41.36,174.858,-41.278],label:'Map of the south coast and harbour dive sites',
+    names:[['Cook Strait',174.80,-41.355],['Te Whanganui-a-Tara',174.802,-41.284]]},
+  north:{el:'#northmap',box:[174.815,-41.11,174.895,-41.074],label:'Map of Whitireia Park',names:[]}};
+let DATA,MAP,rep,rows=[],day=0,sel=null;
 
 const site=id=>DATA.sites.find(s=>s.id===id);
 
-function project(box,W,H){const [w,s,e,n]=box,k=Math.cos(41.23*Math.PI/180);
-  const sx=W/((e-w)*k),sy=H/(n-s),sc=Math.max(sx,sy);const ox=(W-(e-w)*k*sc)/2,oy=(H-(n-s)*sc)/2;
-  return p=>[ox+(p[0]-w)*k*sc,oy+(n-p[1])*sc];}
+function project(box,W,H){const [w,s,e,n]=box;
+  const sx=W/((e-w)*K),sy=H/(n-s),sc=Math.max(sx,sy);const ox=(W-(e-w)*K*sc)/2,oy=(H-(n-s)*sc)/2;
+  return p=>[ox+(p[0]-w)*K*sc,oy+(n-p[1])*sc];}
 
-function drawMap(el,box,inset){
-  const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+const inBox=(st,b)=>st.lon>=b[0]&&st.lon<=b[2]&&st.lat>=b[1]&&st.lat<=b[3];
+
+function drawMap(v){
+  const el=$(v.el),box=v.box,W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
   const P=project(box,W,H);
   const land=MAP.land.map(r=>'M'+r.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('');
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${inset?'South coast detail map':'Map of Wellington dive sites'}"><path d="${land}" fill="var(--land)" stroke="var(--coast)" stroke-width="0.8" stroke-linejoin="round"/>`;
-  if(!inset){const a=P([INSET[0],INSET[3]]),b=P([INSET[2],INSET[1]]);
-    s+=`<rect x="${a[0]}" y="${a[1]}" width="${b[0]-a[0]}" height="${b[1]-a[1]}" fill="none" stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
-    for(const [t,lon,lat] of [['Cook Strait',174.70,-41.385],['Te Whanganui-a-Tara',174.835,-41.25],['Porirua',174.875,-41.115],['Tasman Sea',174.70,-41.10]]){const q=P([lon,lat]);
-      if(q[0]>20&&q[0]<W-20&&q[1]>14&&q[1]<H-8)s+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-style="italic" font-size="${W<420?11:13}" fill="var(--coast)">${esc(t)}</text>`;}
-  }
-  rep.sites.forEach((r,i)=>{const st=site(r.id),d=r.days[day];if(!st)return;
-    const inBox=st.lon>=INSET[0]&&st.lon<=INSET[2]&&st.lat>=INSET[1]&&st.lat<=INSET[3];
-    if(!inset&&inBox)return; if(inset&&!inBox)return;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(v.label)}"><path d="${land}" fill="var(--land)" stroke="var(--coast)" stroke-width="0.8" stroke-linejoin="round"/>`;
+  const fs=W<420?11:13;
+  for(const [t,lon,lat] of v.names){const q=P([lon,lat]),half=t.length*fs*0.28;
+    if(q[0]-half>4&&q[0]+half<W-4&&q[1]>14&&q[1]<H-8)s+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-style="italic" font-size="${fs}" fill="var(--coast)">${esc(t)}</text>`;}
+  rows.forEach((r,i)=>{const st=site(r.id),d=r.days[day];if(!st||!inBox(st,box))return;
     const [x,y]=P([st.lon,st.lat]);
     s+=`<g class="mk" data-id="${esc(r.id)}" style="cursor:pointer;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="13" fill="${RC[d.rating]||'var(--na)'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${i+1}</text></g>`;
   });
-  if(!inset){const mk=rep.sites.map((r,i)=>[r,i]).filter(([r])=>{const st=site(r.id);return st&&st.lat<-41.33});
-    if(mk.length){const a=P([INSET[0],INSET[1]]);s+=`<text x="${a[0]}" y="${a[1]+18}" font-size="12" fill="var(--ink)">Sites ${esc(mk.map(([,i])=>i+1).join(', '))} in detail</text>`;}}
   s+='</svg><div class="tip"></div>';
   el.innerHTML=s;
   const tip=el.querySelector('.tip');
   el.querySelectorAll('.mk').forEach(g=>{const id=g.dataset.id;
-    g.addEventListener('pointerenter',e=>{const r=rep.sites.find(x=>x.id===id),d=r.days[day],st=site(id);
+    g.addEventListener('pointerenter',e=>{const r=rows.find(x=>x.id===id),d=r.days[day],st=site(id);
       tip.innerHTML=`<b>${esc(st.name)}</b><br>${esc(d.rating)} · ${esc(d.score)}/100<br>Best ${esc(d.best_window.start)}–${esc(d.best_window.end)}<br>${esc(d.visibility)}`;
       tip.style.display='block';const bx=el.getBoundingClientRect(),gx=g.getBoundingClientRect();
       tip.style.left=Math.min(gx.right-bx.left+6,W-240)+'px';tip.style.top=Math.max(4,gx.top-bx.top-10)+'px';});
@@ -185,7 +183,7 @@ function renderDaySeg(){
 }
 
 function renderKey(){
-  $('#key').innerHTML=rep.sites.map((r,i)=>{const st=site(r.id),d=r.days[day];return `<li data-id="${esc(r.id)}"><span class="num" style="background:${RC[d.rating]||'var(--na)'}">${i+1}</span><span>${esc(st.name)}<br><small style="color:var(--mute)">${esc(st.area)} · best ${esc(d.best_window.start)}–${esc(d.best_window.end)}</small></span><span class="chip ${rcls(d.rating)}">${esc(d.rating)}</span></li>`}).join('');
+  $('#key').innerHTML=rows.map((r,i)=>{const st=site(r.id),d=r.days[day];return `<li data-id="${esc(r.id)}"><span class="num" style="background:${RC[d.rating]||'var(--na)'}">${i+1}</span><span>${esc(st.name)}<br><small style="color:var(--mute)">${esc(st.area)} · best ${esc(d.best_window.start)}–${esc(d.best_window.end)}</small></span><span class="chip ${rcls(d.rating)}">${esc(d.rating)}</span></li>`}).join('');
   $('#key').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>focusSite(li.dataset.id)));
 }
 
@@ -197,7 +195,7 @@ function wq(q){if(!q)return '—';
   return `<span class="chip q-${esc(q.level)}">${esc(q.status)}</span><br><small>${name}${dist}${lt}</small>`;}
 
 function renderTable(){
-  $('#tbl tbody').innerHTML=rep.sites.map((r,i)=>{const st=site(r.id),d=r.days[day],m=d.metrics;
+  $('#tbl tbody').innerHTML=rows.map((r,i)=>{const st=site(r.id),d=r.days[day],m=d.metrics;
     const hrs=d.hourly.map(h=>`<i title="${esc(h.time)} ${esc(h.score)}" style="background:${scoreColour(h.score)}"></i>`).join('');
     const tides=(d.tides||[]).map(t=>`${esc(t.type)} ${esc(t.time)}`).join(' · ')||'—';
     return `<tr id="row-${esc(r.id)}" class="${sel===r.id?'hl':''}"><td>${i+1}</td>
@@ -213,12 +211,18 @@ function renderTable(){
       <td class="n">${esc(fmt(m.sea_temp_c))} °C</td></tr>`}).join('');
 }
 
-function renderDay(){renderDaySeg();renderKey();renderTable();drawMap($('#mainmap'),MAP.bbox,false);drawMap($('#inset'),INSET,true);}
+function drawMaps(){for(const v of Object.values(VIEWS))drawMap(v);}
 
-function show(id){rep=DATA.reports.find(r=>r.id===id)||DATA.reports.at(-1);day=0;sel=null;renderSummary();renderDay();}
+function renderDay(){renderDaySeg();renderKey();renderTable();drawMaps();}
+
+// Number sites in the profile order (sites list), whatever order a past report stored them in.
+function show(id){rep=DATA.reports.find(r=>r.id===id)||DATA.reports.at(-1);day=0;sel=null;
+  const pos=new Map(DATA.sites.map((s,i)=>[s.id,i]));
+  rows=[...rep.sites].sort((a,b)=>(pos.get(a.id)??99)-(pos.get(b.id)??99));
+  renderSummary();renderDay();}
 
 function renderNotes(){
-  $('#sources').textContent='Sources: '+DATA.sources.map(s=>`${s.name} (${s.use}; ${s.licence})`).join('. ')+'. '+MAP.attribution+'.';
+  $('#sources').textContent=DATA.sources.map(s=>`${s.name} (${s.use}; ${s.licence})`).join('. ')+'. '+MAP.attribution+'.';
   $('#sitesnote').textContent=DATA.sites_note;
   $('#rules').textContent='Rules version: '+rep.rules_version+'.';
 }
@@ -229,8 +233,9 @@ Promise.all(['data/reports.json','data/map.json'].map(u=>fetch(u).then(r=>{if(!r
   pick.innerHTML=[...DATA.reports].reverse().map(r=>`<option value="${esc(r.id)}">${esc(fmtDate(r.weekend[0]).replace(/^\w+ /,''))} – ${esc(fmtDate(r.weekend[1]).replace(/^\w+ /,''))}</option>`).join('');
   pick.addEventListener('change',()=>{show(pick.value);renderNotes();});
   show(pick.value);renderNotes();
-  const ro=new ResizeObserver(()=>{drawMap($('#mainmap'),MAP.bbox,false);drawMap($('#inset'),INSET,true);});
-  ro.observe($('#mainmap'));ro.observe($('#inset'));
+  for(const v of Object.values(VIEWS)){const [w,s,e,n]=v.box;$(v.el).style.aspectRatio=((e-w)*K/(n-s)).toFixed(3);}
+  const ro=new ResizeObserver(drawMaps);
+  for(const v of Object.values(VIEWS))ro.observe($(v.el));
 })
 .catch(e=>{$('#issued').textContent='The report data could not be loaded ('+e.message+').';});
 }

@@ -5,22 +5,24 @@ A weekly forecast of weekend diving conditions at seven Wellington dive sites, p
 The page shows, from top to bottom:
 
 1. **Summary**: the better day, wind, gusts and Cook Strait swell for each day, how many sites rate Good, and the best bet.
-2. **Map**: the region's coastline with each site coloured by rating, plus a south-coast inset. A Saturday/Sunday toggle switches the map and table.
+2. **Map**: each site numbered and coloured by rating, in one large view of the south coast and harbour and a small view of Whitireia Park. A Saturday/Sunday toggle switches the map and table.
 3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, swimming water quality from LAWA (for information, not scored), approximate tide turns, water temperature, and the reasons behind the rating.
 
-All the numbers come from `site/data/reports.json`, which the page loads and links to.
+All the numbers come from `site/data/reports.json`, which the page loads. The page lists the sources at the bottom.
 
 ## Sites
 
-| Site | Area |
-|---|---|
-| Island Bay snorkel trail | South coast |
-| Mermaid's Kitchen | South coast |
-| Ōwhiro Bay | South coast |
-| Princess Bay | South coast |
-| Kau Bay | Harbour |
-| Scorching Bay | Harbour |
-| Whitireia Park (Onehunga Bay) | Porirua |
+| # | Site | Area |
+|---|---|---|
+| 1 | Ōwhiro Bay | South coast |
+| 2 | Mermaid's Kitchen | South coast |
+| 3 | Island Bay snorkel trail | South coast |
+| 4 | Princess Bay | South coast |
+| 5 | Scorching Bay | Harbour |
+| 6 | Kau Bay | Harbour |
+| 7 | Whitireia Park (Onehunga Bay) | Porirua |
+
+The numbers on the map and table follow the order of `sites.json`, west to east along the south coast, then the harbour, then Porirua.
 
 Each site's exposure (which swell and wind directions reach it, how much runoff affects it) is in `sites.json`. These are initial estimates: verify them with local divers and tune them against logged dives.
 
