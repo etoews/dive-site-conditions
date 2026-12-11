@@ -57,6 +57,8 @@ The artifact (slug `8c6caa79-203d-4b4b-8076-80e9c1fe5fef`, <https://claude.ai/ar
 
 ## Data and licences
 
+The code is under the [MIT licence](LICENSE). The data keeps its sources' terms:
+
 - Forecasts: [Open-Meteo](https://open-meteo.com/) Marine and Forecast APIs, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Swimming water quality: [LAWA (Land, Air, Water Aotearoa)](https://www.lawa.org.nz/explore-data/swimming/) "Can I swim here?", for the nearest monitored beach to each site. Wellington statuses are Greater Wellington's hourly predictions, captured when the report is issued. [LAWA's terms](https://www.lawa.org.nz/terms/) allow non-commercial use that credits LAWA and the partner council (Greater Wellington).
 - Coastline: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
