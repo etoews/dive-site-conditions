@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "title": "The Wellington Weekend Warrior Dive Site Conditions Report",
+ "title": "The Wellington Dive Site Conditions Report",
  "sources": [
   {
    "name": "Open-Meteo Marine API",

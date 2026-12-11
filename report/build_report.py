@@ -291,7 +291,7 @@ def append_report(existing, report, sites_doc):
     reports.sort(key=lambda r: r["id"])
     return {
         "schema_version": SCHEMA_VERSION,
-        "title": "The Wellington Weekend Warrior Dive Site Conditions Report",
+        "title": "The Wellington Dive Site Conditions Report",
         "sources": SOURCES,
         "sites": sites_doc["sites"],
         "sites_note": sites_doc["note"],

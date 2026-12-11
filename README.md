@@ -1,4 +1,4 @@
-# The Wellington Weekend Warrior Dive Site Conditions Report
+# The Wellington Dive Site Conditions Report
 
 A weekly forecast of weekend diving conditions at seven Wellington dive sites, published as a claude.ai artifact. Each Wednesday's run appends a report for the coming Saturday and Sunday. Past weekends stay in the data.
 
