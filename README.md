@@ -7,7 +7,7 @@ The page shows, from top to bottom:
 1. **Summary**: the better day, wind, gusts and Cook Strait swell for each day, how many sites rate Good, and the best bet.
 2. **Map**: each site numbered and coloured by rating, in one large view of the south coast and harbour and a small view of Whitireia Park. A Saturday/Sunday toggle switches the map and table.
 3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, swimming water quality from LAWA (for information, not scored), approximate tide turns, water temperature, and the reasons behind the rating.
-4. **Notes**: how the ratings work, with the scoring algorithm as pseudocode and a diagram, a reminder that the ratings are a guide, and the sources.
+4. **Notes**: how the ratings work, with a diagram of the scoring algorithm, a reminder that the ratings are a guide, and the sources.
 
 All the numbers come from `site/data/reports.json`, which the page loads. The page lists the sources at the bottom.
 

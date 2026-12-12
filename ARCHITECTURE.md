@@ -49,7 +49,7 @@ Each hour from 7am to 6pm scores 100 minus penalties:
 
 The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. Where the swell-history and runoff penalties together make visibility likely poor, the score is capped at 70 (Fair). The thresholds are uncalibrated first estimates.
 
-The page's "How the ratings work" section repeats these rules as pseudocode and a diagram, written by hand. When the rules change, update that section and its rules-version heading with them.
+The page's "How the ratings work" section has a hand-drawn diagram of these rules. When the rules change, update the diagram with them.
 
 ## Data file
 

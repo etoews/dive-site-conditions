@@ -72,9 +72,6 @@ tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
 .notes h3{font-size:20px;color:var(--ink);margin-bottom:6px}.notes p{margin:0 0 10px;max-width:65ch}
 .notes>.wide{grid-column:1/-1}
 .algo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 40px;align-items:start;margin-top:14px}
-.algo h4{font:600 15px Inter,sans-serif;color:var(--ink);margin:0 0 8px}
-.algo pre{margin:0;padding:14px 16px;overflow-x:auto;background:color-mix(in srgb,var(--sea) 55%,transparent);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
-.algo pre em{font-style:normal;color:var(--mute)}
 .flow{display:block;width:100%;max-width:560px;height:auto;font-family:Inter,system-ui,sans-serif}
 .flow .bx{fill:var(--bg);stroke:var(--coast);stroke-width:1.2}.flow .pn{fill:var(--sea);stroke:var(--coast);stroke-width:1.2}
 .flow .t{fill:var(--ink);font-size:13px}.flow .b{font-weight:600;font-size:14px}.flow .s{fill:var(--mute);font-size:12px}
@@ -122,48 +119,7 @@ a{color:inherit}
     <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
     <p id="rules"></p>
     <div class="algo">
-      <div><h4>The algorithm (rules-v1)</h4>
-<pre><em>clamp(x, low, high) keeps x between low and high</em>
-
-for each site, for Saturday and Sunday:
-
-  <em># Day penalties: visibility lags swell and rain</em>
-  history_surge = peak surge at the site in the 72 h before 7am
-  history_pen   = clamp((history_surge − 0.4) × 25, 0, 25)
-  runoff_pen    = clamp(catchment rain over 72 h (mm)
-                        × site runoff sensitivity − 5, 0, 30)
-
-  for each hour starting 7am to 5pm:
-    swell_at_site = open-water swell height (m)
-                    × site exposure × direction factor
-    surge   = swell_at_site × period (s) ÷ 10
-              <em>period held to 4–18 s; × 1.4 at shallow sites</em>
-    onshore = wind (kn) × cos(angle between the wind
-              and the way the shore faces), at least 0
-
-    hour_score = 100
-      − clamp((surge − 0.3) × 50,     0, 70)   <em>surge</em>
-      − clamp((onshore − 8) × 2.5,    0, 40)   <em>onshore wind</em>
-      − clamp((wind − 18) × 2,        0, 40)   <em>strong wind</em>
-      − clamp((gusts − 30) × 1.5,     0, 40)   <em>gusts</em>
-      − history_pen − runoff_pen
-    hour_score = clamp(hour_score, 0, 100)
-
-  best_window = the 3 consecutive hours with the highest mean
-  day_score   = round(mean score of best_window)
-
-  visibility = "Likely clear"     if history_pen + runoff_pen &lt; 8
-               "Possibly reduced" if history_pen + runoff_pen &lt; 20
-               "Likely poor"      otherwise
-  if visibility is "Likely poor":
-    day_score = min(day_score, 70)
-
-  rating = "Good"             if day_score ≥ 75
-           "Fair"             if day_score ≥ 55
-           "Poor"             if day_score ≥ 35
-           "Not recommended"  otherwise</pre>
-        <p class="cap">The direction factor is how squarely the swell meets the site's open side: 1 head-on, falling to 0.1 at the edge of its exposure. Exposure, the direction the shore faces, shallow or not, and runoff sensitivity are set for each site.</p></div>
-      <div><h4>As a diagram</h4>
+      <div>
 <svg class="flow" viewBox="0 0 560 572" role="img" aria-labelledby="flowt flowd">
   <title id="flowt">How a site's daily rating is calculated</title>
   <desc id="flowd">Swell and wind give hourly penalties for surge, onshore wind, strong wind and gusts. Swell history and catchment rain over the past 72 hours give day penalties. Each hour from 7am to 6pm scores 100 minus all penalties. The best three-hour window sets the day score. If visibility is likely poor, the score is capped at 70. The score then maps to Good, Fair, Poor or Not recommended.</desc>
@@ -197,13 +153,13 @@ for each site, for Saturday and Sunday:
   <text class="s" x="460" y="412" text-anchor="middle">history + runoff ≥ 20</text>
   <path class="ln" d="M185 422H162" marker-end="url(#arr)"/><text class="s" x="174" y="414" text-anchor="middle">yes</text>
   <rect class="bx" x="20" y="400" width="140" height="44" rx="8"/><text class="t b" x="90" y="427" text-anchor="middle">Cap at 70</text>
-  <path class="ln" d="M90 444V496" marker-end="url(#arr)"/>
+  <path class="ln" d="M90 444V476H236V496" marker-end="url(#arr)"/><text class="s" x="163" y="469" text-anchor="middle">at most Fair</text>
   <path class="ln" d="M275 462V496" marker-end="url(#arr)"/><text class="s" x="287" y="484">no</text>
   <rect class="bx" x="10" y="498" width="530" height="64" rx="8"/>
   <text class="t b" x="22" y="535">Rating</text>
   <rect x="80" y="516" width="100" height="28" rx="14" fill="var(--good)"/><text class="t" x="130" y="535" text-anchor="middle" fill="#fff" style="fill:#fff;font-weight:600">Good 75+</text>
-  <rect x="186" y="516" width="100" height="28" rx="14" fill="var(--fair)"/><text class="t" x="236" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Fair 55–74</text>
-  <rect x="292" y="516" width="100" height="28" rx="14" fill="var(--poor)"/><text class="t" x="342" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Poor 35–54</text>
+  <rect x="186" y="516" width="100" height="28" rx="14" fill="var(--fair)"/><text class="t" x="236" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Fair 74–55</text>
+  <rect x="292" y="516" width="100" height="28" rx="14" fill="var(--poor)"/><text class="t" x="342" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Poor 54–35</text>
   <rect x="398" y="516" width="134" height="28" rx="14" fill="var(--no)"/><text class="t" x="465" y="535" text-anchor="middle" style="fill:#fff;font-weight:600">Not recommended</text>
 </svg></div>
     </div></div>
