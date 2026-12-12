@@ -10,10 +10,11 @@ flowchart LR
   B -->|append weekend| R[site/data/reports.json]
   LD[launchd<br/>Wed–Fri noon] --> RR[schedule/run_report.py] --> B
   RR -->|commit and push| GH[GitHub main]
+  GH -->|site/ copied to gh-pages| A[GitHub Pages]
   OSM[OpenStreetMap coastline<br/>one-off extract] --> M[tools/build_map.py] --> MJ[site/data/map.json]
   R --> P[site/index.html]
   MJ --> P
-  P -->|published files| A[claude.ai artifact]
+  P --> GH
 ```
 
 ## Components
@@ -24,11 +25,11 @@ flowchart LR
 | `report/scoring.py` | Pure scoring rules, with no I/O. Everything tunable lives here. |
 | `report/lawa.py` | Reads each mapped LAWA site's current swimming status and long-term grade. LAWA has no documented API, so it parses the public site page and calls the grade endpoint that page uses. On any failure it records "Unavailable" and the report still builds. |
 | `report/build_report.py` | Fetches forecasts, scores each site for Saturday and Sunday, writes the summary, and appends to `reports.json`. Logs each fetch, each site's score and the outcome. |
-| `schedule/run_report.py` | The scheduled run: checks that `main` is clean and level with GitHub, runs the tests, builds the report, then commits and pushes only `reports.json`. Logs each step and shows a macOS notification with the outcome. |
+| `schedule/run_report.py` | The scheduled run: checks that `main` is clean and level with GitHub, runs the tests, builds the report, then commits and pushes only `reports.json`. It then publishes: it commits the `site/` tree from `origin/main` to `gh-pages`, so unpushed work can never be published, and polls the live page until every file matches. Logs each step and shows a macOS notification with the outcome. |
 | `schedule/install.py` | Writes and loads the `launchd` job, with this machine's paths. Output goes to `logs/report.log`, which Git ignores. |
 | `tools/build_map.py` | Turns an OSM coastline extract into simplified land polygons, clipped to the map's bounding box. |
-| `site/index.html` | The artifact page. Loads both JSON files and renders the summary, map and table. Draws two map views from the same coastline (south coast and harbour; Whitireia Park) and numbers sites in `sites.json` order, so past reports renumber consistently. Makes no calls to other hosts. |
-| `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour, LAWA parsing, map assembly and the scheduled run's guards. |
+| `site/index.html` | The page. Loads both JSON files and renders the summary, map and table. Draws two map views from the same coastline (south coast and harbour; Whitireia Park) and numbers sites in `sites.json` order, so past reports renumber consistently. Makes no calls to other hosts. |
+| `tests/` | Unit tests for the scoring rules, weekend selection, append behaviour, LAWA parsing, map assembly and the scheduled run's guards and publishing. |
 
 ## Forecast inputs
 

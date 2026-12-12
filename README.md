@@ -1,6 +1,6 @@
 # The Wellington Dive Site Conditions Report
 
-A weekly forecast of weekend diving conditions at seven Wellington dive sites, published as a claude.ai artifact. Each Wednesday's run appends a report for the coming Saturday and Sunday, and the Thursday and Friday runs refresh it. Past weekends stay in the data.
+A weekly forecast of weekend diving conditions at seven Wellington dive sites, published at <https://etoews.github.io/wellington-dive-site-conditions/>. Each Wednesday's run appends a report for the coming Saturday and Sunday, and the Thursday and Friday runs refresh it. Past weekends stay in the data.
 
 The page shows, from top to bottom:
 
@@ -54,7 +54,7 @@ To view the page locally: `cd site && python3 -m http.server`, then open <http:/
 
 ## Schedule
 
-On a Mac, a `launchd` job builds the report at noon on Wednesday, Thursday and Friday, then commits `site/data/reports.json` to `main` and pushes it. It does not publish the artifact.
+On a Mac, a `launchd` job runs at noon on Wednesday, Thursday and Friday. It builds the report, commits `site/data/reports.json` to `main`, pushes it, publishes the page, and waits until the live page serves the new files.
 
 ```sh
 python3 schedule/install.py --check    # test the set-up once under launchd; commits and pushes nothing
@@ -69,7 +69,13 @@ A run stops without building if the repo is not on `main`, or if `main` has unco
 
 ## Publishing
 
-The artifact (slug `8c6caa79-203d-4b4b-8076-80e9c1fe5fef`, <https://claude.ai/artifact/JLjUdsydeUmfBLyo1NbMEE>) is published from `site/`: `index.html`, `data/reports.json` and `data/map.json`. After each run, republish `data/reports.json` from an interactive Claude Code session. Unattended runs (`claude -p`) have no artifact tools.
+GitHub Pages serves the `gh-pages` branch, which holds exactly what is in `site/` on `main`. The scheduled job updates it. To publish a page change without waiting for the next run, merge and push it to `main`, then:
+
+```sh
+python3 schedule/run_report.py --publish
+```
+
+Don't commit to `gh-pages` by hand: the next publish replaces its contents.
 
 ## Data and licences
 

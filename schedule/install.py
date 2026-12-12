@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LABEL = "dev.etoews.dive-site-conditions"
+LABEL = "dev.etoews.wellington-dive-site-conditions"
 PYTHON = "/opt/homebrew/bin/python3"
 LOG = os.path.join(ROOT, "logs", "report.log")
 
