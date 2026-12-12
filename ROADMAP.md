@@ -2,7 +2,7 @@
 
 ## Next
 
-- **Automate the Wednesday run.** Run `report/build_report.py` each Wednesday morning (NZ time), commit the updated `reports.json`, and republish it to the artifact.
+- **Automate publishing.** The scheduled job commits and pushes `reports.json`, but republishing it to the artifact still needs an interactive Claude Code session.
 - **Make it public.** Share the artifact by public link from claude.ai.
 - **Verify site profiles with local divers**: entry points, the direction each site faces, swell shelter and runoff effects. The Kau Bay versus Scorching Bay difference matters most.
 
