@@ -117,7 +117,6 @@ a{color:inherit}
 <section class="band" id="about" style="padding-top:0"><div class="wrap notes">
   <div class="wide"><h3>How the ratings work</h3>
     <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 74–55, Poor 54–35, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
-    <p>In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, the day is capped at 70, so it can't be rated Good.</p>
     <p id="rules"></p>
     <div class="algo">
       <div>
@@ -162,7 +161,8 @@ a{color:inherit}
   <rect x="186" y="516" width="100" height="28" rx="14" fill="var(--fair)"/><text class="t" x="236" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Fair 74–55</text>
   <rect x="292" y="516" width="100" height="28" rx="14" fill="var(--poor)"/><text class="t" x="342" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Poor 54–35</text>
   <rect x="398" y="516" width="134" height="28" rx="14" fill="var(--no)"/><text class="t" x="465" y="535" text-anchor="middle" style="fill:#fff;font-weight:600">Not recommended</text>
-</svg></div>
+</svg>
+      <p style="margin-top:12px">In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, the day is capped at 70, so it can't be rated Good.</p></div>
     </div></div>
   <div><h3>Use it as a guide, not a go/no-go</h3>
     <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
