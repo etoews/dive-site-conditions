@@ -116,7 +116,8 @@ a{color:inherit}
 
 <section class="band" id="about" style="padding-top:0"><div class="wrap notes">
   <div class="wide"><h3>How the ratings work</h3>
-    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
+    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 74–55, Poor 54–35, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
+    <p>In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, the day is capped at 70, so it can't be rated Good.</p>
     <p id="rules"></p>
     <div class="algo">
       <div>
