@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wellington Dive Site Conditions Report</title>
+<meta name="claude:search" content="A weekly weekend forecast of scuba diving and snorkelling conditions at Wellington dive sites, issued each Wednesday. Shows a summary, a chart-style map of the sites coloured by rating, and a table of swell, wind, visibility, rain runoff, swimming water quality, tide and water temperature per site. Similar to a surf report or marine forecast bulletin, with past weekends kept as history.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d7141a'/%3E%3Cpath d='M0 0h8l24 24v8h-8L0 8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a marine forecast bulletin for weekend divers: plain, exact, quick to act on.
+   IDEA: a hydrographic chart pinned in a dive shop, with this weekend's verdict pencilled on each site.
+   PICTURE: the coastline drawn from OpenStreetMap, sites as numbered soundings coloured by rating: one large south-coast-and-harbour view, a small Porirua view.
+   COLOUR and TYPE: deep Cook Strait blue band, chart sea and land, rating colours as the only accents; Archivo condensed + Inter.
+   LAYOUT: blue summary band, then the main map beside the Porirua view and site key (key first on narrow screens), then the detail table, then the notes and sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1620);--ink:light-dark(#0e1c26,#e6eef3);--mute:light-dark(#53636e,#97a8b4);
+--line:light-dark(#dbe3e8,#20323f);--band:#0b3954;--bandink:#f2f7fa;
+--sea:light-dark(#d6eaf5,#0b2436);--land:light-dark(#ece9e1,#2a363d);--coast:light-dark(#7d8f99,#6d8494);
+--good:#159a86;--fair:#e2b33c;--poor:#ea7a3c;--no:#d23f3f;--na:#8a99a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink);padding-block:clamp(20px,2.6vw,36px)}
+.top h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin:10px 0 0;color:#b9cfdc;font-size:14px}
+.meta label{display:flex;align-items:center;gap:8px;max-width:100%}
+.meta select{max-width:100%;font:500 14px Inter,sans-serif;color:var(--band);background:#f2f7fa;border:0;border-radius:6px;padding:4px 8px;min-height:34px;cursor:pointer}
+@supports (appearance:base-select){
+  .meta select,.meta ::picker(select){appearance:base-select}
+  .meta ::picker(select){margin-top:4px;padding:4px;border:0;border-radius:8px;background:#f2f7fa;color:var(--band);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .meta option{padding:6px 10px;border-radius:4px}.meta option:checked{font-weight:600}}
+.headline{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:20px 0 4px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:12px}
+.day{background:rgba(255,255,255,.07);border-radius:10px;padding:16px 18px}
+.day h3{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day p{margin:8px 0 0;color:#d7e4ec;max-width:60ch}
+.big{font-size:clamp(30px,4vw,42px);font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;color:#0b1a22;white-space:nowrap}
+.r-Good,.q-low{background:var(--good);color:#fff}.q-medium{background:var(--fair)}.q-high{background:var(--no);color:#fff}.q-unknown{background:var(--na);color:#fff}
+.r-Good{background:var(--good);color:#fff}.r-Fair{background:var(--fair)}.r-Poor{background:var(--poor)}.r-Not{background:var(--no);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar h2{font-size:clamp(24px,3vw,32px)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--fair);outline-offset:2px}
+.maps{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+.fig{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sea)}
+.fig>svg{display:block;width:100%;height:100%}
+.side{display:grid;gap:16px}
+.cap{font-size:13px;color:var(--mute);margin:6px 2px 0}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.key li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.key li:hover{background:color-mix(in srgb,var(--sea) 60%,transparent)}
+.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:230px;display:none;z-index:2}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:var(--mute);text-align:left;font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
+.site{min-width:190px}.site b{display:block}.site small{color:var(--mute)}
+.why{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
+.hrs{display:flex;gap:2px;margin-top:6px}.hrs i{width:9px;height:14px;border-radius:2px}
+.nw{white-space:nowrap}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;color:var(--mute);font-size:14px}
+.notes h3{font-size:20px;color:var(--ink);margin-bottom:6px}.notes p{margin:0 0 10px;max-width:65ch}
+.notes>.wide{grid-column:1/-1}
+.algo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 40px;align-items:start;margin-top:14px}
+.flow{display:block;width:100%;max-width:560px;height:auto;font-family:Inter,system-ui,sans-serif}
+.flow .bx{fill:var(--bg);stroke:var(--coast);stroke-width:1.2}.flow .pn{fill:var(--sea);stroke:var(--coast);stroke-width:1.2}
+.flow .t{fill:var(--ink);font-size:13px}.flow .b{font-weight:600;font-size:14px}.flow .s{fill:var(--mute);font-size:12px}
+.flow .ln{stroke:var(--mute);stroke-width:1.5;fill:none}.flow .ds{stroke-dasharray:5 4}.flow .ah{fill:var(--mute)}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:10px}.srcs a{color:var(--ink);font-weight:600}.srcs small a{color:inherit;font-weight:400}
+a{color:inherit}
+.err{padding:40px max(5vw,16px);color:var(--no)}
+@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}.side{display:contents}#key{order:-1}#northwrap{max-width:min(100%,340px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.mk{transition:transform .15s}.mk:hover{transform:scale(1.15)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top" id="summary"><div class="wrap">
+  <h1>The Wellington Dive Site Conditions Report</h1>
+  <div class="meta"><span id="issued">Loading the latest report…</span>
+    <label>Weekend <select id="pick" aria-label="Choose a weekend"></select></label></div>
+  <p class="headline" id="headline"></p>
+  <div class="days" id="days"></div>
+</div></header>
+
+<section class="band" id="map-section"><div class="wrap">
+  <div class="bar"><h2 id="maptitle">Sites</h2>
+    <div class="seg" role="group" aria-label="Day" id="dayseg"></div></div>
+  <div class="maps">
+    <div><div class="fig" id="mainmap"></div><p class="cap">South coast and harbour.</p></div>
+    <div class="side">
+      <div id="northwrap"><div class="fig" id="northmap"></div><p class="cap">Whitireia Park, Porirua, about 28 km north of the south coast.</p></div>
+      <ul class="key" id="key" aria-label="Sites by number"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="detail" style="padding-top:0"><div class="wrap">
+  <div class="bar"><h2 id="tabletitle">Site detail</h2></div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>#</th><th>Site</th><th>Rating</th><th>Best window</th><th class="n">Swell at site</th><th>Wind</th><th>Visibility</th><th>Water quality (LAWA)</th><th class="n">Rain, 3 days</th><th>Tide</th><th class="n">Water</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="cap">Swell at site is the open-water swell scaled by each site's exposure. Wind and swell are for the middle of the best window. Rain is the total over the 72 hours before 7am in the catchment that drains towards the site. Tide times are approximate (hourly model). Water quality is LAWA's "Can I swim here?" status for the nearest monitored beach when the report was issued (Greater Wellington's hourly prediction), shown for information only: it does not affect the rating. Check LAWA before you dive, especially after rain.</p>
+</div></section>
+
+<section class="band" id="about" style="padding-top:0"><div class="wrap notes">
+  <div class="wide"><h3>How the ratings work</h3>
+    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 74–55, Poor 54–35, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
+    <p id="rules"></p>
+    <div class="algo">
+      <div>
+<svg class="flow" viewBox="0 0 560 572" role="img" aria-labelledby="flowt flowd">
+  <title id="flowt">How a site's daily rating is calculated</title>
+  <desc id="flowd">Swell and wind give hourly penalties for surge, onshore wind, strong wind and gusts. Swell history and catchment rain over the past 72 hours give day penalties. Each hour from 7am to 6pm scores 100 minus all penalties. The best three-hour window sets the day score. If visibility is likely poor, the score is capped at 70. The score then maps to Good, Fair, Poor or Not recommended.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+  <g>
+    <rect class="bx" x="10" y="10" width="125" height="54" rx="8"/><text class="t b" x="72.5" y="33" text-anchor="middle">Swell</text><text class="s" x="72.5" y="51" text-anchor="middle">open water, hourly</text>
+    <rect class="bx" x="145" y="10" width="125" height="54" rx="8"/><text class="t b" x="207.5" y="33" text-anchor="middle">Wind, gusts</text><text class="s" x="207.5" y="51" text-anchor="middle">at the site, hourly</text>
+    <rect class="bx" x="280" y="10" width="125" height="54" rx="8"/><text class="t b" x="342.5" y="33" text-anchor="middle">Swell history</text><text class="s" x="342.5" y="51" text-anchor="middle">past 72 h</text>
+    <rect class="bx" x="415" y="10" width="125" height="54" rx="8"/><text class="t b" x="477.5" y="33" text-anchor="middle">Rain</text><text class="s" x="477.5" y="51" text-anchor="middle">catchment, 72 h</text>
+  </g>
+  <path class="ln" d="M72.5 64V100" marker-end="url(#arr)"/><path class="ln" d="M207.5 64V100" marker-end="url(#arr)"/>
+  <path class="ln" d="M342.5 64V100" marker-end="url(#arr)"/><path class="ln" d="M477.5 64V100" marker-end="url(#arr)"/>
+  <rect class="pn" x="10" y="102" width="260" height="74" rx="8"/>
+  <text class="t b" x="140" y="126" text-anchor="middle">Hourly penalties</text>
+  <text class="t" x="140" y="147" text-anchor="middle">Surge ≤70 · Onshore wind ≤40</text>
+  <text class="t" x="140" y="166" text-anchor="middle">Strong wind ≤40 · Gusts ≤40</text>
+  <rect class="pn" x="280" y="102" width="260" height="74" rx="8"/>
+  <text class="t b" x="410" y="126" text-anchor="middle">Day penalties</text>
+  <text class="t" x="410" y="147" text-anchor="middle">Swell history ≤25 · Runoff ≤30</text>
+  <text class="s" x="410" y="166" text-anchor="middle">taken off every hour</text>
+  <path class="ln" d="M140 176V210" marker-end="url(#arr)"/><path class="ln" d="M410 176V210" marker-end="url(#arr)"/>
+  <rect class="bx" x="10" y="212" width="530" height="50" rx="8"/>
+  <text class="t" x="275" y="242" text-anchor="middle"><tspan class="b">Each hour, 7am–6pm:</tspan> 100 − all penalties, kept to 0–100</text>
+  <path class="ln" d="M275 262V296" marker-end="url(#arr)"/>
+  <rect class="bx" x="10" y="298" width="530" height="50" rx="8"/>
+  <text class="t" x="275" y="328" text-anchor="middle"><tspan class="b">Best 3-hour window:</tspan> its mean is the day score</text>
+  <path class="ln" d="M275 348V380" marker-end="url(#arr)"/>
+  <path class="bx" d="M275 382L365 422L275 462L185 422z"/>
+  <text class="t b" x="275" y="418" text-anchor="middle">Visibility</text><text class="t b" x="275" y="436" text-anchor="middle">likely poor?</text>
+  <path class="ln ds" d="M540 140H552V422H367" marker-end="url(#arr)"/>
+  <text class="s" x="460" y="412" text-anchor="middle">history + runoff ≥ 20</text>
+  <path class="ln" d="M185 422H162" marker-end="url(#arr)"/><text class="s" x="174" y="414" text-anchor="middle">yes</text>
+  <rect class="bx" x="20" y="400" width="140" height="44" rx="8"/><text class="t b" x="90" y="427" text-anchor="middle">Cap at 70</text>
+  <path class="ln" d="M90 444V476H236V496" marker-end="url(#arr)"/><text class="s" x="163" y="469" text-anchor="middle">at most Fair</text>
+  <path class="ln" d="M275 462V496" marker-end="url(#arr)"/><text class="s" x="287" y="484">no</text>
+  <rect class="bx" x="10" y="498" width="530" height="64" rx="8"/>
+  <text class="t b" x="22" y="535">Rating</text>
+  <rect x="80" y="516" width="100" height="28" rx="14" fill="var(--good)"/><text class="t" x="130" y="535" text-anchor="middle" fill="#fff" style="fill:#fff;font-weight:600">Good 75+</text>
+  <rect x="186" y="516" width="100" height="28" rx="14" fill="var(--fair)"/><text class="t" x="236" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Fair 74–55</text>
+  <rect x="292" y="516" width="100" height="28" rx="14" fill="var(--poor)"/><text class="t" x="342" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Poor 54–35</text>
+  <rect x="398" y="516" width="134" height="28" rx="14" fill="var(--no)"/><text class="t" x="465" y="535" text-anchor="middle" style="fill:#fff;font-weight:600">Not recommended</text>
+</svg>
+      <p style="margin-top:12px">In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, the day is capped at 70, so it can't be rated Good.</p></div>
+    </div></div>
+  <div><h3>Use it as a guide, not a go/no-go</h3>
+    <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
+    <p id="sitesnote"></p></div>
+  <div><h3>Sources</h3>
+    <ul class="srcs" id="sources"></ul></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RC={Good:'var(--good)',Fair:'var(--fair)',Poor:'var(--poor)','Not recommended':'var(--no)'};
+const rcls=r=>'r-'+String(r).split(' ')[0];
+const DIRS=['N','NE','E','SE','S','SW','W','NW'];
+const compass=d=>d==null?'—':DIRS[Math.floor(((d%360)+22.5)/45)%8];
+const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})};
+// "12–13 December 2026"; spans months or years as needed.
+function weekendLabel(r){const [a,b]=r.weekend.map(s=>s.split('-').map(Number));
+  const M=(y,m)=>new Date(y,m-1,1).toLocaleDateString('en-NZ',{month:'long'});
+  if(a[0]!==b[0])return `${a[2]} ${M(a[0],a[1])} ${a[0]} – ${b[2]} ${M(b[0],b[1])} ${b[0]}`;
+  if(a[1]!==b[1])return `${a[2]} ${M(a[0],a[1])} – ${b[2]} ${M(b[0],b[1])} ${b[0]}`;
+  return `${a[2]}–${b[2]} ${M(b[0],b[1])} ${b[0]}`;}
+const scoreColour=s=>s>=75?RC.Good:s>=55?RC.Fair:s>=35?RC.Poor:RC['Not recommended'];
+const K=Math.cos(41.23*Math.PI/180);
+const VIEWS={
+  main:{el:'#mainmap',box:[174.735,-41.36,174.858,-41.278],label:'Map of the south coast and harbour dive sites',
+    names:[['Cook Strait',174.80,-41.355],['Te Whanganui-a-Tara',174.802,-41.284]]},
+  north:{el:'#northmap',box:[174.815,-41.11,174.895,-41.074],label:'Map of Whitireia Park',names:[]}};
+let DATA,MAP,rep,rows=[],day=0,sel=null;
+
+const site=id=>DATA.sites.find(s=>s.id===id);
+
+function project(box,W,H){const [w,s,e,n]=box;
+  const sx=W/((e-w)*K),sy=H/(n-s),sc=Math.max(sx,sy);const ox=(W-(e-w)*K*sc)/2,oy=(H-(n-s)*sc)/2;
+  return p=>[ox+(p[0]-w)*K*sc,oy+(n-p[1])*sc];}
+
+const inBox=(st,b)=>st.lon>=b[0]&&st.lon<=b[2]&&st.lat>=b[1]&&st.lat<=b[3];
+
+function drawMap(v){
+  const el=$(v.el),box=v.box,W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const P=project(box,W,H);
+  const land=MAP.land.map(r=>'M'+r.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('');
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(v.label)}"><path d="${land}" fill="var(--land)" stroke="var(--coast)" stroke-width="0.8" stroke-linejoin="round"/>`;
+  const fs=W<420?11:13;
+  for(const [t,lon,lat] of v.names){const q=P([lon,lat]),half=t.length*fs*0.28;
+    if(q[0]-half>4&&q[0]+half<W-4&&q[1]>14&&q[1]<H-8)s+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-style="italic" font-size="${fs}" fill="var(--coast)">${esc(t)}</text>`;}
+  rows.forEach((r,i)=>{const st=site(r.id),d=r.days[day];if(!st||!inBox(st,box))return;
+    const [x,y]=P([st.lon,st.lat]);
+    s+=`<g class="mk" data-id="${esc(r.id)}" style="cursor:pointer;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="13" fill="${RC[d.rating]||'var(--na)'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${i+1}</text></g>`;
+  });
+  s+='</svg><div class="tip"></div>';
+  el.innerHTML=s;
+  const tip=el.querySelector('.tip');
+  el.querySelectorAll('.mk').forEach(g=>{const id=g.dataset.id;
+    g.addEventListener('pointerenter',e=>{const r=rows.find(x=>x.id===id),d=r.days[day],st=site(id);
+      tip.innerHTML=`<b>${esc(st.name)}</b><br>${esc(d.rating)} · ${esc(d.score)}/100<br>Best ${esc(d.best_window.start)}–${esc(d.best_window.end)}<br>${esc(d.visibility)}`;
+      tip.style.display='block';const bx=el.getBoundingClientRect(),gx=g.getBoundingClientRect();
+      tip.style.left=Math.min(gx.right-bx.left+6,W-240)+'px';tip.style.top=Math.max(4,gx.top-bx.top-10)+'px';});
+    g.addEventListener('pointerleave',()=>tip.style.display='none');
+    g.addEventListener('click',()=>focusSite(id));});
+}
+
+function focusSite(id){sel=id;renderTable();const row=document.getElementById('row-'+id);if(row)row.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}
+
+function renderSummary(){
+  const sm=rep.summary;
+  $('#issued').textContent='Forecasted '+new Date(rep.issued_at).toLocaleString('en-NZ',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Auckland'});
+  $('#headline').textContent=sm.headline+'.';
+  $('#days').innerHTML=sm.days.map(d=>{const c=d.conditions||{};return `<div class="day"><h3>${esc(fmtDate(d.date))}</h3>
+    <p><span class="big">${esc(d.good_sites)}</span> of ${esc(rep.sites.length)} sites rated Good · average score ${esc(d.mean_score)}</p>
+    <p>${esc(c.wind_from)} wind around ${esc(c.mean_wind_kn)} kn, gusts to ${esc(c.max_gust_kn)} kn. ${esc(c.south_swell_from)} swell up to ${esc(fmt(c.south_swell_m))} m in Cook Strait.</p>
+    <p>Best bet: <b>${esc(d.best_site_name)}</b> <span class="chip ${rcls(d.best_rating)}">${esc(d.best_rating)}</span> ${esc(d.best_window.start)}–${esc(d.best_window.end)}</p></div>`}).join('');
+}
+
+function renderDaySeg(){
+  $('#dayseg').innerHTML=rep.weekend.map((d,i)=>`<button type="button" aria-pressed="${i===day}" data-i="${i}">${esc(fmtDate(d).split(',')[0])}</button>`).join('');
+  $('#dayseg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{day=+b.dataset.i;renderDay();}));
+  $('#maptitle').textContent='Sites on '+fmtDate(rep.weekend[day]);
+  $('#tabletitle').textContent='Site detail, '+fmtDate(rep.weekend[day]);
+}
+
+function renderKey(){
+  $('#key').innerHTML=rows.map((r,i)=>{const st=site(r.id),d=r.days[day];return `<li data-id="${esc(r.id)}"><span class="num" style="background:${RC[d.rating]||'var(--na)'}">${i+1}</span><span>${esc(st.name)}<br><small style="color:var(--mute)">${esc(st.area)} · best ${esc(d.best_window.start)}–${esc(d.best_window.end)}</small></span><span class="chip ${rcls(d.rating)}">${esc(d.rating)}</span></li>`}).join('');
+  $('#key').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>focusSite(li.dataset.id)));
+}
+
+// Only https links from the data become anchors; anything else stays plain text.
+const link=(url,text,strong)=>/^https:\/\//.test(url||'')?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`:(strong?`<b>${esc(text)}</b>`:esc(text));
+
+function wq(q){if(!q)return '—';
+  const safe=/^https:\/\/www\.lawa\.org\.nz\//.test(q.url||'');
+  const name=safe?`<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`:esc(q.name);
+  const lt=q.long_term?` · long-term grade ${esc(q.long_term.grade)}`:'';
+  const dist=q.distance_km!=null?`, ${esc(fmt(q.distance_km))} km away`:'';
+  return `<span class="chip q-${esc(q.level)}">${esc(q.status)}</span><br><small>${name}${dist}${lt}</small>`;}
+
+function renderTable(){
+  $('#tbl tbody').innerHTML=rows.map((r,i)=>{const st=site(r.id),d=r.days[day],m=d.metrics;
+    const hrs=d.hourly.map(h=>`<i title="${esc(h.time)} ${esc(h.score)}" style="background:${scoreColour(h.score)}"></i>`).join('');
+    const tides=(d.tides||[]).map(t=>`${esc(t.type)} ${esc(t.time)}`).join(' · ')||'—';
+    return `<tr id="row-${esc(r.id)}" class="${sel===r.id?'hl':''}"><td>${i+1}</td>
+      <td class="site"><b>${esc(st.name)}</b><small>${esc(st.area)} · ${esc(st.depth)} · ${esc(st.level)}</small><ul class="why">${d.drivers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></td>
+      <td><span class="chip ${rcls(d.rating)}">${esc(d.rating)}</span><br><small>${esc(d.score)}/100</small></td>
+      <td><span class="nw">${esc(d.best_window.start)}–${esc(d.best_window.end)}</span><div class="hrs" aria-label="Hourly scores from 7am">${hrs}</div></td>
+      <td class="n">${esc(fmt(m.swell_at_site_m))} m<br><small>${esc(compass(m.swell_from_deg))} ${esc(fmt(m.swell_m))} m, ${esc(fmt(m.swell_period_s,0))} s</small></td>
+      <td><span class="nw">${esc(compass(m.wind_from_deg))} ${esc(fmt(m.wind_kn,0))} kn</span><br><small class="nw">gusts ${esc(fmt(m.gust_kn,0))} kn</small></td>
+      <td>${esc(d.visibility)}</td>
+      <td>${wq(r.water_quality)}</td>
+      <td class="n">${esc(fmt(m.rain_72h_mm,0))} mm</td>
+      <td><small>${tides}</small></td>
+      <td class="n">${esc(fmt(m.sea_temp_c))} °C</td></tr>`}).join('');
+}
+
+function drawMaps(){for(const v of Object.values(VIEWS))drawMap(v);}
+
+function renderDay(){renderDaySeg();renderKey();renderTable();drawMaps();}
+
+// Number sites in the profile order (sites list), whatever order a past report stored them in.
+function show(id){rep=DATA.reports.find(r=>r.id===id)||DATA.reports.at(-1);day=0;sel=null;
+  const pos=new Map(DATA.sites.map((s,i)=>[s.id,i]));
+  rows=[...rep.sites].sort((a,b)=>(pos.get(a.id)??99)-(pos.get(b.id)??99));
+  renderSummary();renderDay();}
+
+function renderNotes(){
+  const map={name:'OpenStreetMap',url:MAP.attribution_url,use:'Coastline for the maps',licence:MAP.attribution,licence_url:MAP.attribution_url};
+  $('#sources').innerHTML=[...DATA.sources,map].map(s=>`<li>${link(s.url,s.name,true)}<br>${esc(s.use)}<br><small>${link(s.licence_url,s.licence)}</small></li>`).join('');
+  $('#sitesnote').textContent=DATA.sites_note;
+  $('#rules').textContent='Rules version: '+rep.rules_version+'.';
+}
+
+Promise.all(['data/reports.json','data/map.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))
+.then(([d,m])=>{DATA=d;MAP=m;
+  const pick=$('#pick');
+  pick.innerHTML=[...DATA.reports].reverse().map(r=>`<option value="${esc(r.id)}">${esc(weekendLabel(r))}</option>`).join('');
+  pick.addEventListener('change',()=>{show(pick.value);renderNotes();});
+  show(pick.value);renderNotes();
+  for(const v of Object.values(VIEWS)){const [w,s,e,n]=v.box;$(v.el).style.aspectRatio=((e-w)*K/(n-s)).toFixed(3);}
+  const ro=new ResizeObserver(drawMaps);
+  for(const v of Object.values(VIEWS))ro.observe($(v.el));
+})
+.catch(e=>{$('#issued').textContent='The report data could not be loaded ('+e.message+').';});
+}
+</script>
+</body>
+</html>
