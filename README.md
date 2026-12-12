@@ -1,6 +1,8 @@
 # The Wellington Dive Site Conditions Report
 
-A weekly forecast of weekend diving conditions at seven Wellington dive sites, published at <https://etoews.github.io/wellington-dive-site-conditions/>. Each Wednesday's run appends a report for the coming Saturday and Sunday, and the Thursday and Friday runs refresh it. Past weekends stay in the data.
+**Read the report: <https://etoews.github.io/wellington-dive-site-conditions/>**
+
+A forecast of weekend diving conditions at seven Wellington dive sites. Each Wednesday's run appends a report for the coming Saturday and Sunday, and the Thursday and Friday runs refresh it. Past weekends stay in the data.
 
 The page shows, from top to bottom:
 
@@ -50,7 +52,9 @@ python3 tools/build_map.py coastline-overpass.json site/data/map.json
 
 Re-running for a weekend that already has a report replaces that weekend's report, so a failed or repeated run is safe.
 
-To view the page locally: `cd site && python3 -m http.server`, then open <http://localhost:8000>.
+Building by hand on `main` changes `site/data/reports.json`. Commit and push it, or discard it with `git restore site/data/reports.json`, or the next scheduled run will stop.
+
+To view the page locally: `cd site && python3 -m http.server`, then open <http://localhost:8000>. If that port is in use, add another, such as `8001`.
 
 ## Schedule
 
@@ -65,7 +69,9 @@ tail -f logs/report.log                # follow the log
 
 It needs Homebrew's Python at `/opt/homebrew/bin/python3` and saved Git credentials that can push. If you move the repo, install it again.
 
-A run stops without building if the repo is not on `main`, or if `main` has uncommitted or unpushed changes or has diverged from GitHub. It also stops if a test fails. A macOS notification and the log say why. If the Mac is asleep at noon, the job runs when it wakes; if that is after Friday, it skips. If the Mac is shut down at noon, that run is missed.
+A run stops without building if the repo is not on `main`, or if `main` has uncommitted or unpushed changes or has diverged from GitHub. It also stops if a test fails. A macOS notification and the log say why; a successful run also shows a notification.
+
+If the Mac is asleep at noon, the job runs when it wakes; if that is after Friday, it skips. If the Mac is shut down at noon, that run is missed.
 
 ## Publishing
 
@@ -75,7 +81,13 @@ GitHub Pages serves the `gh-pages` branch, which holds exactly what is in `site/
 python3 schedule/run_report.py --publish
 ```
 
+Use the same command if a scheduled run pushed the report but failed to publish it. It publishes what is on GitHub's `main`, never uncommitted or unpushed work.
+
+`install.py --check` compares the live page with `main`, so publish any merged page change first or the check fails after 15 minutes.
+
 Don't commit to `gh-pages` by hand: the next publish replaces its contents.
+
+To run your own copy, change `PAGE_URL` in `schedule/run_report.py`, push a `gh-pages` branch, and set the repo's Pages source to that branch's root folder.
 
 ## Data and licences
 
