@@ -66,6 +66,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.hl td{background:color-mix(in srgb,var(--fair) 18%,transparent)}
 .site{min-width:190px}.site b{display:block}.site small{color:var(--mute)}
 .why{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+.win{min-width:160px}.win p{margin:6px 0 0}.win .why{margin-top:6px}
 .hrs{display:flex;gap:2px;margin-top:6px}.hrs i{width:9px;height:14px;border-radius:2px}
 .nw{white-space:nowrap}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;color:var(--mute);font-size:14px}
@@ -109,20 +111,20 @@ a{color:inherit}
 <section class="band" id="detail" style="padding-top:0"><div class="wrap">
   <div class="bar"><h2 id="tabletitle">Site detail</h2></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>#</th><th>Site</th><th>Rating</th><th>Best window</th><th class="n">Swell at site</th><th>Wind</th><th>Visibility</th><th>Water quality (LAWA)</th><th class="n">Rain, 3 days</th><th>Tide</th><th class="n">Water</th></tr></thead>
+    <thead><tr id="cols"><th>#</th><th>Site</th><th>Visibility</th><th>Water quality (LAWA)</th><th class="n">Rain, 3 days</th><th>Tide</th><th class="n">Water</th></tr></thead>
     <tbody></tbody></table></div>
-  <p class="cap">Swell at site is the open-water swell scaled by each site's exposure. Wind and swell are for the middle of the best window. Rain is the total over the 72 hours before 7am in the catchment that drains towards the site. Tide times are approximate (hourly model). Water quality is LAWA's "Can I swim here?" status for the nearest monitored beach when the report was issued (Greater Wellington's hourly prediction), shown for information only: it does not affect the rating. Check LAWA before you dive, especially after rain.</p>
+  <p class="cap">Swell at site is the open-water swell scaled by each site's exposure. Wind and swell are for the middle of each window, and the coloured blocks are its hourly scores. Rain is the total over the 72 hours before 8am in the catchment that drains towards the site. Tide times are approximate (hourly model). Water quality is LAWA's "Can I swim here?" status for the nearest monitored beach when the report was issued (Greater Wellington's hourly prediction), shown for information only: it does not affect the rating. Check LAWA before you dive, especially after rain.</p>
 </div></section>
 
 <section class="band" id="about" style="padding-top:0"><div class="wrap notes">
   <div class="wide"><h3>How the ratings work</h3>
-    <p>Each daylight hour (7am–6pm) starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The best three-hour block sets the day's score: Good 75+, Fair 74–55, Poor 54–35, otherwise Not recommended. A day with likely poor visibility is capped at Fair.</p>
+    <p>Each site gets two windows a day, 8am–12pm and 12pm–4pm. Each hour in a window starts at 100. Points come off for swell that reaches the site (weighted by period, since long-period swell surges deeper), onshore wind, strong wind and gusts, swell in the previous three days (visibility lags), and recent rain in the site's catchment. LAWA water quality is shown beside the rating but is not part of it. The average of its four hours is the window's score: Good 75+, Fair 74–55, Poor 54–35, otherwise Not recommended. If visibility is likely poor, both windows are capped at Fair. The better window sets the site's rating for the day, which the map, the site list and the summary use.</p>
     <p id="rules"></p>
     <div class="algo">
       <div>
 <svg class="flow" viewBox="0 0 560 572" role="img" aria-labelledby="flowt flowd">
-  <title id="flowt">How a site's daily rating is calculated</title>
-  <desc id="flowd">Swell and wind give hourly penalties for surge, onshore wind, strong wind and gusts. Swell history and catchment rain over the past 72 hours give day penalties. Each hour from 7am to 6pm scores 100 minus all penalties. The best three-hour window sets the day score. If visibility is likely poor, the score is capped at 70. The score then maps to Good, Fair, Poor or Not recommended.</desc>
+  <title id="flowt">How each window's rating is calculated</title>
+  <desc id="flowd">Swell and wind give hourly penalties for surge, onshore wind, strong wind and gusts. Swell history and catchment rain over the past 72 hours give day penalties. Each hour from 8am to 4pm scores 100 minus all penalties. The mean of the four hours in each window, 8am to 12pm and 12pm to 4pm, is that window's score. If visibility is likely poor, the score is capped at 70. The score then maps to Good, Fair, Poor or Not recommended. The better window sets the day's rating.</desc>
   <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
   <g>
     <rect class="bx" x="10" y="10" width="125" height="54" rx="8"/><text class="t b" x="72.5" y="33" text-anchor="middle">Swell</text><text class="s" x="72.5" y="51" text-anchor="middle">open water, hourly</text>
@@ -142,10 +144,10 @@ a{color:inherit}
   <text class="s" x="410" y="166" text-anchor="middle">taken off every hour</text>
   <path class="ln" d="M140 176V210" marker-end="url(#arr)"/><path class="ln" d="M410 176V210" marker-end="url(#arr)"/>
   <rect class="bx" x="10" y="212" width="530" height="50" rx="8"/>
-  <text class="t" x="275" y="242" text-anchor="middle"><tspan class="b">Each hour, 7am–6pm:</tspan> 100 − all penalties, kept to 0–100</text>
+  <text class="t" x="275" y="242" text-anchor="middle"><tspan class="b">Each hour, 8am–4pm:</tspan> 100 − all penalties, kept to 0–100</text>
   <path class="ln" d="M275 262V296" marker-end="url(#arr)"/>
   <rect class="bx" x="10" y="298" width="530" height="50" rx="8"/>
-  <text class="t" x="275" y="328" text-anchor="middle"><tspan class="b">Best 3-hour window:</tspan> its mean is the day score</text>
+  <text class="t" x="275" y="328" text-anchor="middle"><tspan class="b">Two windows, 8am–12pm and 12pm–4pm:</tspan> each scores its mean</text>
   <path class="ln" d="M275 348V380" marker-end="url(#arr)"/>
   <path class="bx" d="M275 382L365 422L275 462L185 422z"/>
   <text class="t b" x="275" y="418" text-anchor="middle">Visibility</text><text class="t b" x="275" y="436" text-anchor="middle">likely poor?</text>
@@ -162,7 +164,7 @@ a{color:inherit}
   <rect x="292" y="516" width="100" height="28" rx="14" fill="var(--poor)"/><text class="t" x="342" y="535" text-anchor="middle" style="fill:#0b1a22;font-weight:600">Poor 54–35</text>
   <rect x="398" y="516" width="134" height="28" rx="14" fill="var(--no)"/><text class="t" x="465" y="535" text-anchor="middle" style="fill:#fff;font-weight:600">Not recommended</text>
 </svg>
-      <p style="margin-top:12px">In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, the day is capped at 70, so it can't be rated Good.</p></div>
+      <p style="margin-top:12px">In the diagram, "≤" means "up to": "Surge ≤70" takes 0 to 70 points off an hour's 100. Solid arrows show inputs and penalties feeding the score. The dotted line shows the day penalties also deciding whether visibility is likely poor: when swell history and runoff together take off 20 or more, both windows are capped at 70, so neither can be rated Good.</p></div>
     </div></div>
   <div><h3>Use it as a guide, not a go/no-go</h3>
     <p>These are forecasts and first-draft rules, not yet calibrated against logged dives. Check conditions at the site, dive within your training, and plan your entry and exit. Site exposures are initial estimates.</p>
@@ -195,6 +197,10 @@ const VIEWS={
   north:{el:'#northmap',box:[174.815,-41.11,174.895,-41.074],label:'Map of Whitireia Park',names:[]}};
 let DATA,MAP,rep,rows=[],day=0,sel=null;
 
+// Past rules-v1 reports rated one best three-hour window instead of fixed windows.
+const wins=d=>d.windows||[{...d.best_window,score:d.score,rating:d.rating,drivers:d.drivers,metrics:d.metrics}];
+const span=w=>`${w.start}–${w.end}`;
+
 const site=id=>DATA.sites.find(s=>s.id===id);
 
 function project(box,W,H){const [w,s,e,n]=box;
@@ -220,7 +226,7 @@ function drawMap(v){
   const tip=el.querySelector('.tip');
   el.querySelectorAll('.mk').forEach(g=>{const id=g.dataset.id;
     g.addEventListener('pointerenter',e=>{const r=rows.find(x=>x.id===id),d=r.days[day],st=site(id);
-      tip.innerHTML=`<b>${esc(st.name)}</b><br>${esc(d.rating)} · ${esc(d.score)}/100<br>Best ${esc(d.best_window.start)}–${esc(d.best_window.end)}<br>${esc(d.visibility)}`;
+      tip.innerHTML=`<b>${esc(st.name)}</b><br>${wins(d).map(w=>`${esc(span(w))} ${esc(w.rating)} · ${esc(w.score)}/100`).join('<br>')}<br>${esc(d.visibility)}`;
       tip.style.display='block';const bx=el.getBoundingClientRect(),gx=g.getBoundingClientRect();
       tip.style.left=Math.min(gx.right-bx.left+6,W-240)+'px';tip.style.top=Math.max(4,gx.top-bx.top-10)+'px';});
     g.addEventListener('pointerleave',()=>tip.style.display='none');
@@ -261,16 +267,25 @@ function wq(q){if(!q)return '—';
   const dist=q.distance_km!=null?`, ${esc(fmt(q.distance_km))} km away`:'';
   return `<span class="chip q-${esc(q.level)}">${esc(q.status)}</span><br><small>${name}${dist}${lt}</small>`;}
 
+function windowCell(d,w,shared){const m=w.metrics;
+  const hours=d.hourly.filter(h=>!d.windows||(h.time>=w.start&&h.time<w.end));
+  const hrs=hours.map(h=>`<i title="${esc(h.time)} ${esc(h.score)}" style="background:${scoreColour(h.score)}"></i>`).join('');
+  const why=w.drivers.filter(x=>!shared.includes(x)).map(x=>`<li>${esc(x)}</li>`).join('');
+  return `<td class="win"><span class="chip ${rcls(w.rating)}">${esc(w.rating)}</span> <small class="nw">${esc(w.score)}/100</small>${d.windows?'':`<br><span class="nw">${esc(span(w))}</span>`}
+      <div class="hrs" role="img" aria-label="Hourly scores: ${esc(hours.map(h=>h.time+' '+h.score).join(', '))}">${hrs}</div>
+      <p>Swell ${esc(fmt(m.swell_at_site_m))} m at site<br><small>${esc(compass(m.swell_from_deg))} ${esc(fmt(m.swell_m))} m, ${esc(fmt(m.swell_period_s,0))} s in open water</small></p>
+      <p>Wind ${esc(compass(m.wind_from_deg))} ${esc(fmt(m.wind_kn,0))} kn, <span class="nw">gusts ${esc(fmt(m.gust_kn,0))} kn</span></p>${why?`<ul class="why">${why}</ul>`:''}</td>`;}
+
 function renderTable(){
+  const d0=rows[0].days[day];
+  $('#cols').querySelectorAll('.wh').forEach(h=>h.remove());
+  $('#cols').cells[1].insertAdjacentHTML('afterend',wins(d0).map(w=>`<th class="wh">${d0.windows?esc(span(w)):'Best window'}</th>`).join(''));
   $('#tbl tbody').innerHTML=rows.map((r,i)=>{const st=site(r.id),d=r.days[day],m=d.metrics;
-    const hrs=d.hourly.map(h=>`<i title="${esc(h.time)} ${esc(h.score)}" style="background:${scoreColour(h.score)}"></i>`).join('');
-    const tides=(d.tides||[]).map(t=>`${esc(t.type)} ${esc(t.time)}`).join(' · ')||'—';
+    const ws=wins(d),shared=ws[0].drivers.filter(x=>ws.every(w=>w.drivers.includes(x))); // reasons common to every window go under the site
+    const tides=(d.tides||[]).map(t=>`<span class="nw">${esc(t.type)} ${esc(t.time)}</span>`).join('<br>')||'—';
     return `<tr id="row-${esc(r.id)}" class="${sel===r.id?'hl':''}"><td>${i+1}</td>
-      <td class="site"><b>${esc(st.name)}</b><small>${esc(st.area)} · ${esc(st.depth)} · ${esc(st.level)}</small><ul class="why">${d.drivers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></td>
-      <td><span class="chip ${rcls(d.rating)}">${esc(d.rating)}</span><br><small>${esc(d.score)}/100</small></td>
-      <td><span class="nw">${esc(d.best_window.start)}–${esc(d.best_window.end)}</span><div class="hrs" aria-label="Hourly scores from 7am">${hrs}</div></td>
-      <td class="n">${esc(fmt(m.swell_at_site_m))} m<br><small>${esc(compass(m.swell_from_deg))} ${esc(fmt(m.swell_m))} m, ${esc(fmt(m.swell_period_s,0))} s</small></td>
-      <td><span class="nw">${esc(compass(m.wind_from_deg))} ${esc(fmt(m.wind_kn,0))} kn</span><br><small class="nw">gusts ${esc(fmt(m.gust_kn,0))} kn</small></td>
+      <td class="site"><b>${esc(st.name)}</b><small>${esc(st.area)} · ${esc(st.depth)} · ${esc(st.level)}</small>${shared.length?`<ul class="why">${shared.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</td>
+      ${ws.map(w=>windowCell(d,w,shared)).join('')}
       <td>${esc(d.visibility)}</td>
       <td>${wq(r.water_quality)}</td>
       <td class="n">${esc(fmt(m.rain_72h_mm,0))} mm</td>
@@ -292,7 +307,7 @@ function renderNotes(){
   const map={name:'OpenStreetMap',url:MAP.attribution_url,use:'Coastline for the maps',licence:MAP.attribution,licence_url:MAP.attribution_url};
   $('#sources').innerHTML=[...DATA.sources,map].map(s=>`<li>${link(s.url,s.name,true)}<br>${esc(s.use)}<br><small>${link(s.licence_url,s.licence)}</small></li>`).join('');
   $('#sitesnote').textContent=DATA.sites_note;
-  $('#rules').textContent='Rules version: '+rep.rules_version+'.';
+  $('#rules').textContent='Rules version: '+rep.rules_version+'.'+(rep.rules_version==='rules-v1'?' This past report used earlier rules: its best three-hour block between 7am and 6pm set the score, and rain was counted to 7am.':'');
 }
 
 Promise.all(['data/reports.json','data/map.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))

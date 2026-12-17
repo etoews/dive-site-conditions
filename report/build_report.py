@@ -31,7 +31,7 @@ NZ = ZoneInfo("Pacific/Auckland")
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 USER_AGENT = "wellington-dive-conditions-report/1.0"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: each day has fixed windows; rules-v1 reports keep a single best window
 SOURCES = [
     {"name": "Open-Meteo Marine API", "url": "https://open-meteo.com/en/docs/marine-weather-api",
      "use": "Swell height, period and direction; sea level (tide); sea temperature", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/"},
@@ -111,6 +111,34 @@ def _sum_before(series, times, end_key, hours):
     return round(sum(vals), 1) if vals else None
 
 
+def rate_window(site, window, start_h, end_h, visibility, hist_pen, rain_pen, rain_72h, max_surge_72h):
+    """Score, reasons and mid-window conditions for one fixed window of scored hours."""
+    mid = window[len(window) // 2]
+    score = scoring.window_score(window, visibility)
+    return {
+        "start": f"{start_h:02d}:00",
+        "end": f"{end_h:02d}:00",
+        "score": score,
+        "rating": scoring.rating(score),
+        "drivers": scoring.drivers(site, window, hist_pen, rain_pen, rain_72h or 0, max_surge_72h),
+        "metrics": {
+            "swell_m": mid["swell_m"],
+            "swell_period_s": mid["swell_period_s"],
+            "swell_from_deg": mid["swell_from_deg"],
+            "swell_at_site_m": round(mid["eff_swell_m"], 2) if mid["eff_swell_m"] is not None else None,
+            "wind_kn": mid["wind_kn"],
+            "gust_kn": mid["gust_kn"],
+            "wind_from_deg": mid["wind_from_deg"],
+            "onshore_kn": round(mid["onshore_kn"], 1) if mid["onshore_kn"] is not None else None,
+        },
+        "penalties": {
+            "swell": round(sum(x["penalties"]["surge"] for x in window) / len(window), 1),
+            "wind": round(sum(x["penalties"]["wind"] + x["penalties"]["strength"] + x["penalties"]["gust"]
+                              for x in window) / len(window), 1),
+        },
+    }
+
+
 def site_day(site, day, fc):
     marine, weather = fc.marine(site["marine_point"]), fc.weather(site)
     runoff = fc.weather(site["runoff"])
@@ -149,14 +177,14 @@ def site_day(site, day, fc):
     rain_pen = scoring.rain_penalty(rain_72h, site["runoff"]["sensitivity"])
     hours = [hour_row(h) for h in range(scoring.DAY_START, scoring.DAY_END)]
     scored = scoring.hourly_scores(site, hours, hist_pen + rain_pen)
-    wi_start, wmean = scoring.best_window(scored)
-    window = scored[wi_start : wi_start + scoring.WINDOW_HOURS]
-    mid = window[len(window) // 2]
+    visibility = scoring.visibility_outlook(hist_pen, rain_pen)
+    windows = [rate_window(site, scored[a - scoring.DAY_START : b - scoring.DAY_START], a, b, visibility,
+                           hist_pen, rain_pen, rain_72h, max_surge_72h) for a, b in scoring.WINDOWS]
+    best = max(windows, key=lambda w: w["score"])  # the earlier window wins a tie
 
     day_keys = [k for k in marine["time"] if k.startswith(day_s)]
     levels = [marine["sea_level_height_msl"][mi[k]] for k in day_keys]
     temps = [t for t in (marine["sea_surface_temperature"][mi[k]] for k in day_keys) if t is not None]
-    end_h = scoring.DAY_START + wi_start + scoring.WINDOW_HOURS
 
     u = sum(math.sin(math.radians(x["wind_from_deg"])) * x["wind_kn"] for x in hours if x["wind_from_deg"] is not None)
     v = sum(math.cos(math.radians(x["wind_from_deg"])) * x["wind_kn"] for x in hours if x["wind_from_deg"] is not None)
@@ -167,26 +195,14 @@ def site_day(site, day, fc):
         "max_swell_m": max((x["swell_m"] for x in hours if x["swell_m"] is not None), default=None),
         "swell_from_deg": hours[len(hours) // 2]["swell_from_deg"],
     }
-    visibility = scoring.visibility_outlook(hist_pen, rain_pen)
-    score = round(wmean)
-    if visibility == "Likely poor":
-        score = min(score, scoring.POOR_VISIBILITY_CAP)
     return {
         "date": day_s,
-        "score": score,
-        "rating": scoring.rating(score),
-        "best_window": {"start": window[0]["time"], "end": f"{end_h:02d}:00"},
+        "score": best["score"],
+        "rating": best["rating"],
+        "best_window": {"start": best["start"], "end": best["end"]},
         "visibility": visibility,
-        "drivers": scoring.drivers(site, window, hist_pen, rain_pen, rain_72h or 0, max_surge_72h),
+        "windows": windows,
         "metrics": {
-            "swell_m": mid["swell_m"],
-            "swell_period_s": mid["swell_period_s"],
-            "swell_from_deg": mid["swell_from_deg"],
-            "swell_at_site_m": round(mid["eff_swell_m"], 2) if mid["eff_swell_m"] is not None else None,
-            "wind_kn": mid["wind_kn"],
-            "gust_kn": mid["gust_kn"],
-            "wind_from_deg": mid["wind_from_deg"],
-            "onshore_kn": round(mid["onshore_kn"], 1) if mid["onshore_kn"] is not None else None,
             "rain_72h_mm": rain_72h,
             "max_surge_72h": round(max_surge_72h, 2) if max_surge_72h is not None else None,
             "sea_temp_c": round(sum(temps) / len(temps), 1) if temps else None,
@@ -195,9 +211,6 @@ def site_day(site, day, fc):
         "penalties": {
             "swell_history": round(hist_pen, 1),
             "rain_runoff": round(rain_pen, 1),
-            "window_swell": round(sum(x["penalties"]["surge"] for x in window) / len(window), 1),
-            "window_wind": round(sum(x["penalties"]["wind"] + x["penalties"]["strength"] + x["penalties"]["gust"]
-                                     for x in window) / len(window), 1),
         },
         "tides": [t for t in scoring.tide_turns(day_keys, levels) if "06:00" <= t["time"] <= "20:00"],
         "hourly": [{"time": x["time"], "score": round(x["score"])} for x in scored],
@@ -271,7 +284,9 @@ def build(sites, issue_date, issued_at, fc, fetch_lawa=lawa.fetch):
     for site in sites:
         results.append({"id": site["id"], "water_quality": wq.get(site["id"]),
                         "days": [site_day(site, d, fc) for d in (sat, sun)]})
-        log.info("scored %s: %s", site["id"], ", ".join(f"{d['date']} {d['score']} {d['rating']}" for d in results[-1]["days"]))
+        log.info("scored %s: %s", site["id"], ", ".join(
+            f"{d['date']} {w['start']}–{w['end']} {w['score']} {w['rating']}"
+            for d in results[-1]["days"] for w in d["windows"]))
     return {
         "id": sat.isoformat(),
         "issued_at": issued_at,

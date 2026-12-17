@@ -68,11 +68,11 @@ class Scores(unittest.TestCase):
         self.assertGreater(scoring.rain_penalty(30, 1.0), scoring.rain_penalty(30, 0.2))
         self.assertEqual(scoring.rain_penalty(None, 1.0), 0)
 
-    def test_best_window_finds_the_calm_block(self):
-        scores = [40, 40, 90, 95, 90, 40]
-        start, mean = scoring.best_window([{"score": s} for s in scores])
-        self.assertEqual(start, 2)
-        self.assertAlmostEqual(mean, 275 / 3)
+    def test_window_score_is_the_mean_capped_for_poor_visibility(self):
+        window = [{"score": s} for s in (70, 80, 90, 100)]
+        self.assertEqual(scoring.window_score(window, "Likely clear"), 85)
+        self.assertEqual(scoring.window_score(window, "Likely poor"), scoring.POOR_VISIBILITY_CAP)
+        self.assertEqual(scoring.window_score([{"score": 40}], "Likely poor"), 40)
 
     def test_drivers_skip_negligible_effects(self):
         scored = scoring.hourly_scores(SOUTH, [hour()] * 3, 0)
@@ -83,6 +83,60 @@ class Scores(unittest.TestCase):
         times = [f"2026-12-12T{h:02d}:00" for h in range(6)]
         turns = scoring.tide_turns(times, [0.1, 0.5, 0.2, -0.3, 0.0, 0.4])
         self.assertEqual([(t["type"], t["time"]) for t in turns], [("High", "01:00"), ("Low", "03:00")])
+
+
+class FakeForecasts:
+    """Hourly series for a diving day and the three days before it, with the wind set per hour of the day."""
+
+    def __init__(self, day, wind_by_hour):
+        start = dt.datetime.combine(day - dt.timedelta(days=3), dt.time())
+        self.times = [(start + dt.timedelta(hours=h)).isoformat(timespec="minutes") for h in range(96)]
+        self.wind = [wind_by_hour(h % 24) for h in range(96)]
+
+    def marine(self, _):
+        n = len(self.times)
+        return {"time": self.times, "swell_wave_height": [0.2] * n, "swell_wave_period": [8] * n,
+                "swell_wave_direction": [180] * n, "sea_level_height_msl": [0.0] * n,
+                "sea_surface_temperature": [16.0] * n}
+
+    def weather(self, _):
+        n = len(self.times)
+        return {"time": self.times, "wind_speed_10m": self.wind, "wind_direction_10m": [180] * n,
+                "wind_gusts_10m": self.wind, "precipitation": [0.0] * n}
+
+
+class Windows(unittest.TestCase):
+    DAY = dt.date(2026, 12, 19)
+    SITE = {**SOUTH, "id": "test", "marine_point": {}}
+
+    def site_day(self, wind_by_hour):
+        return build_report.site_day(self.SITE, self.DAY, FakeForecasts(self.DAY, wind_by_hour))
+
+    def test_each_day_has_a_morning_and_an_afternoon_window(self):
+        d = self.site_day(lambda h: 5)
+        self.assertEqual([(w["start"], w["end"]) for w in d["windows"]], [("08:00", "12:00"), ("12:00", "16:00")])
+        self.assertEqual([h["time"] for h in d["hourly"]], [f"{h:02d}:00" for h in range(8, 16)])
+
+    def test_windows_are_scored_apart_and_the_better_one_sets_the_day(self):
+        for name, wind, best in (("calm morning", lambda h: 5 if h < 12 else 30, 0),
+                                 ("calm afternoon", lambda h: 30 if h < 12 else 5, 1)):
+            with self.subTest(name):
+                d = self.site_day(wind)
+                good, bad = d["windows"][best], d["windows"][1 - best]
+                self.assertEqual(good["rating"], "Good")
+                self.assertEqual(bad["rating"], "Poor")
+                self.assertEqual((good["metrics"]["wind_kn"], bad["metrics"]["wind_kn"]), (5, 30))
+                self.assertIn("Strong S wind 30 kn", bad["drivers"])
+                self.assertEqual((d["score"], d["rating"]), (good["score"], good["rating"]))
+                self.assertEqual(d["best_window"], {"start": good["start"], "end": good["end"]})
+
+    def test_morning_wins_a_tie(self):
+        self.assertEqual(self.site_day(lambda h: 5)["best_window"]["start"], "08:00")
+
+    def test_wind_outside_the_windows_is_ignored(self):
+        d = self.site_day(lambda h: 5 if 8 <= h < 16 else 40)
+        self.assertEqual([w["rating"] for w in d["windows"]], ["Good", "Good"])
+        self.assertEqual(d["day"]["max_gust_kn"], 5)
 
 
 class Weekend(unittest.TestCase):

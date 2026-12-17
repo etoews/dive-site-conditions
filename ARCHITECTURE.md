@@ -35,13 +35,13 @@ flowchart LR
 
 - **Swell** comes from one open-water model point per area (Cook Strait for the south coast and harbour, offshore Tītahi Bay for Porirua), not the nearest grid cell. The marine model can't resolve the harbour or small bays, so each site's exposure scales open-water swell down to the site.
 - **Wind and gusts** come from the weather model at the site.
-- **Rain** comes from the weather model at the site's catchment point (for example the Hutt River catchment for harbour sites), summed over the 72 hours before 7am.
+- **Rain** comes from the weather model at the site's catchment point (for example the Hutt River catchment for harbour sites), summed over the 72 hours before 8am.
 - **Swimming water quality** comes from LAWA's "Can I swim here?" status for the nearest monitored beach (`lawa` in `sites.json`), captured at issue time. It is shown in the table and **never scored**. Whitireia Park has no monitored beach of its own, so it uses Plimmerton South Beach, 1.2 km across the harbour entrance.
 - **Tide** turns are local maxima and minima of the marine model's hourly sea level at the open-water point, so they are accurate to about an hour.
 
-## Scoring (rules-v1)
+## Scoring (rules-v2)
 
-Each hour from 7am to 6pm scores 100 minus penalties:
+Each site has two windows a day, 8am–12pm and 12pm–4pm (`WINDOWS` in `report/scoring.py`). Each hour in them scores 100 minus penalties:
 
 | Penalty | Driven by | Max |
 |---|---|---|
@@ -52,10 +52,12 @@ Each hour from 7am to 6pm scores 100 minus penalties:
 | Swell history | Peak surge in the 72 hours before the day, because visibility lags swell | 25 |
 | Rain runoff | 72-hour catchment rain × site sensitivity | 30 |
 
-The best three-hour block sets the day's score: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. Where the swell-history and runoff penalties together make visibility likely poor, the score is capped at 70 (Fair). The thresholds are uncalibrated first estimates.
+A window's score is the mean of its hours: Good 75+, Fair 55–74, Poor 35–54, otherwise Not recommended. Where the swell-history and runoff penalties together make visibility likely poor, both windows are capped at 70 (Fair). The better window sets the site's score and rating for the day, which the map and summary use; the earlier one wins a tie. The thresholds are uncalibrated first estimates.
 
 The page's "How the ratings work" section has a hand-drawn diagram of these rules. When the rules change, update the diagram with them.
 
 ## Data file
 
-`site/data/reports.json` holds the schema version, sources, site profiles and an array of reports in weekend order. Each report holds the issue time, the weekend dates, the rules version, a structured summary, per site the LAWA water quality at issue time, and per site per day: score, rating, best window, visibility outlook, reasons, the metrics at the middle of the best window, daily conditions, penalty breakdown, tide turns and hourly scores. Reports are keyed by Saturday's date, and a rerun replaces that key.
+`site/data/reports.json` holds the schema version, sources, site profiles and an array of reports in weekend order. Each report holds the issue time, the weekend dates, the rules version, a structured summary, per site the LAWA water quality at issue time, and per site per day: score, rating, best window, visibility outlook, daily conditions, day penalties, tide turns, hourly scores and the two windows. Each window holds its score, rating, reasons, the metrics at its middle and its swell and wind penalties. Reports are keyed by Saturday's date, and a rerun replaces that key.
+
+Reports with `rules_version` `rules-v1` rated a single best three-hour window between 7am and 6pm and have no `windows`. The page shows them with one window column.

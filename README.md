@@ -7,8 +7,8 @@ A forecast of weekend diving conditions at seven Wellington dive sites. Each Wed
 The page shows, from top to bottom:
 
 1. **Summary**: the better day, wind, gusts and Cook Strait swell for each day, how many sites rate Good, and the best bet.
-2. **Map**: each site numbered and coloured by rating, in one large view of the south coast and harbour and a small view of Whitireia Park. A Saturday/Sunday toggle switches the map and table.
-3. **Table**: per site, the rating and score, best three-hour window with hourly scores, swell reaching the site, wind, visibility outlook, three-day rain in the site's catchment, swimming water quality from LAWA (for information, not scored), approximate tide turns, water temperature, and the reasons behind the rating.
+2. **Map**: each site numbered and coloured by its rating for the day (its better window), in one large view of the south coast and harbour and a small view of Whitireia Park. A Saturday/Sunday toggle switches the map and table.
+3. **Table**: per site, two windows (8am–12pm and 12pm–4pm), each with its rating, score, hourly scores, swell reaching the site, wind and the reasons behind the rating; then the visibility outlook, three-day rain in the site's catchment, swimming water quality from LAWA (for information, not scored), approximate tide turns and water temperature.
 4. **Notes**: how the ratings work, with a diagram of the scoring algorithm, a reminder that the ratings are a guide, and the sources.
 
 All the numbers come from `site/data/reports.json`, which the page loads. The page lists the sources at the bottom.

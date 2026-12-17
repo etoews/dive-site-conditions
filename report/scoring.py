@@ -6,9 +6,9 @@ initial estimates and are meant to be calibrated against logged dives.
 
 import math
 
-RULES_VERSION = "rules-v1"
-DAY_START, DAY_END = 7, 18  # local hours considered for diving (inclusive start, exclusive end)
-WINDOW_HOURS = 3
+RULES_VERSION = "rules-v2"
+WINDOWS = ((8, 12), (12, 16))  # local hours rated for diving (inclusive start, exclusive end)
+DAY_START, DAY_END = WINDOWS[0][0], WINDOWS[-1][1]
 
 MIN_DRIVER_PENALTY = 3  # smaller effects aren't worth a reader's attention
 RATINGS = ((75, "Good"), (55, "Fair"), (35, "Poor"), (-math.inf, "Not recommended"))
@@ -91,7 +91,7 @@ def rating(score):
     return next(label for floor, label in RATINGS if score >= floor)
 
 
-POOR_VISIBILITY_CAP = 70  # a day with likely poor visibility is never rated Good
+POOR_VISIBILITY_CAP = 70  # a window with likely poor visibility is never rated Good
 
 
 def visibility_outlook(hist_pen, rain_pen):
@@ -121,15 +121,10 @@ def hourly_scores(site, hours, day_penalty):
     return out
 
 
-def best_window(scored):
-    """Best consecutive WINDOW_HOURS block by mean score. Returns (start_index, mean)."""
-    best_i, best_mean = 0, -1.0
-    for i in range(0, max(1, len(scored) - WINDOW_HOURS + 1)):
-        block = scored[i : i + WINDOW_HOURS]
-        m = sum(x["score"] for x in block) / len(block)
-        if m > best_mean:
-            best_i, best_mean = i, m
-    return best_i, best_mean
+def window_score(window, visibility):
+    """Mean of the window's hourly scores, capped when visibility is likely poor."""
+    score = round(sum(x["score"] for x in window) / len(window))
+    return min(score, POOR_VISIBILITY_CAP) if visibility == "Likely poor" else score
 
 
 def drivers(site, window, hist_pen, rain_pen, rain_72h, max_surge_72h):
